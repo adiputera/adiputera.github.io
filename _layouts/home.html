@@ -96,8 +96,8 @@ layout: default
 
         {% for job in data.experience %}
         <div class="job">
-            <img src="{{ job.logo }}" alt="{{ job.logo_alt }}" title="{{ job.logo_alt }}" class="company-logo"
-                loading="lazy" width="50" height="50" />
+            <img src="{{ job.logo }}" alt="{{ job.logo_alt }}" title="{{ job.logo_alt }}"
+                class="company-logo hide-for-print" loading="lazy" width="50" height="50" />
             <div class="job-details">
                 <div class="job-header">
                     <div>
@@ -147,10 +147,13 @@ layout: default
             {% for cert in data.certifications %}
             <li>
                 <h3 class="normal-text"><strong>{{ cert.name }}</strong><br>{{ cert.credential_type }}
-                {% if cert.credential_id %}<br><span style="font-size: 0.9em; font-weight: normal;">Credential ID: {{ cert.credential_id }}</span>{% endif %}
+                    {% if cert.credential_id %}<br><span style="font-size: 0.9em; font-weight: normal;">Credential ID:
+                        {{ cert.credential_id }}</span>{% endif %}
                 </h3>
-                <p style="margin-top: 0.5rem; margin-bottom: 0;">Issued {{ cert.valid_from }} · Expires {{ cert.valid_to }}
-                {% if cert.url %}<br><a href="{{ cert.url }}" target="_blank" rel="noopener noreferrer" style="font-size: 0.9em;" class="hide-for-print">View Credential</a>{% endif %}
+                <p style="margin-top: 0.5rem; margin-bottom: 0;">Issued {{ cert.valid_from }} · Expires {{ cert.valid_to
+                    }}
+                    {% if cert.url %}<br><a href="{{ cert.url }}" target="_blank" rel="noopener noreferrer"
+                        style="font-size: 0.9em;" class="hide-for-print">View Credential</a>{% endif %}
                 </p>
             </li>
             {% endfor %}
@@ -166,8 +169,10 @@ layout: default
                 <a href="{{ article.permalink }}">
                     <h3 class="normal-text">{{ article.title }}</h3>
                 </a>
-                <time class="article-meta" style="display: block; margin-bottom: 0.5rem;" datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%B %-d, %Y" }}</time>
-                <p class="article-snippet">{% if page.lang == 'id' and article.snippet_id %}{{ article.snippet_id }}{% else %}{{ article.snippet }}{% endif %}</p>
+                <time class="article-meta" style="display: block; margin-bottom: 0.5rem;"
+                    datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%B %-d, %Y" }}</time>
+                <p class="article-snippet">{% if page.lang == 'id' and article.snippet_id %}{{ article.snippet_id }}{%
+                    else %}{{ article.snippet }}{% endif %}</p>
             </li>
             {% endfor %}
         </ul>
