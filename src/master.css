@@ -1184,6 +1184,28 @@ footer {
 
 @media print {
 
+    /* Reset body and container margins/paddings for print */
+    body {
+        background: white !important;
+        color: black !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .resume {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+    }
+
+    header {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
     /* Hide toggle theme button and footer in print */
     .toggle-theme,
     footer,

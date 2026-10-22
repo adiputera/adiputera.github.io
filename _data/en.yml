@@ -3,9 +3,9 @@
 site:
   title: "Yusuf Adiputera – Lead Software Engineer"
   name: "Yusuf Adiputera"
-  tagline: "Lead Software Engineer specialized in Java, Spring Framework, Distributed Systems, and Enterprise Commerce"
-  description: "Lead Software Engineer with more than 8 years of experience in Java, Distributed Systems, Spring Boot, and Enterprise Commerce. Based in Jakarta, open to relocation."
-  keywords: "Yusuf Adiputera, Yusuf Fahmi Adiputera, Lead Software Engineer, Java, Spring Boot, SAP Commerce, Hybris, Distributed Systems, Apache Kafka, Drools, Jakarta Developer"
+  tagline: "Lead Software Engineer specialized in Java, Spring Framework & Distributed Systems"
+  description: "Lead Software Engineer with more than 8 years of experience in Java, Spring Framework, Distributed Systems, and Platform Modernization. Based in Jakarta, open to relocation."
+  keywords: "Yusuf Adiputera, Yusuf Fahmi Adiputera, Lead Software Engineer, Java, Spring Boot, Spring Framework, SAP Commerce, Hybris, Distributed Systems, Apache Kafka, Drools, Jakarta Developer"
   email: "yusuf@adiputera.id"
   linkedin: "https://www.linkedin.com/in/yusuf-adiputera"
   linkedin_display: "linkedin.com/in/yusuf-adiputera"
@@ -15,30 +15,11 @@ site:
   about_me: "https://about.me/adiputera"
   location: "Jakarta, Indonesia"
   summary_html: |
-    <p>I'm a Lead Software Engineer with more than 8 years of experience specializing in Java and Spring Framework architecture, enterprise e-commerce platforms, and distributed systems. I've designed and delivered enterprise-scale platforms for Astra Group (PT Astra International Tbk, IDX:ASII — Indonesia's largest diversified conglomerate), including seva.id, auto2000.co.id, and motorkux.id.</p>
-    <p>I'm currently leading a major modernization initiative migrating a legacy SAP Commerce monolith to a distributed Spring Boot ecosystem. In this role, I design reusable core capabilities, including a dynamic rules engine (<a href="/case-studies/decision-as-a-service" class="print-no-link">Decision-as-a-Service</a>) and scalable service foundations.</p>
-    <p>My engineering philosophy heavily emphasizes performance and system reliability. By implementing full-page caching (EHCache) and custom image proxies, I've reduced page load times to sub-second levels and ensured platforms can reliably handle 3× traffic spikes.</p>
+    <p>I'm a Lead Software Engineer with more than 8 years of experience specializing in Java, Spring Framework architecture, and distributed systems. I've designed and delivered enterprise-scale platforms for Astra Group (PT Astra International Tbk, IDX:ASII — Indonesia's largest diversified conglomerate), including seva.id, motorkux.id, and auto2000.co.id, spanning full-headless architectures and platforms serving millions of monthly active users (MAU).</p>
+    <p>I'm currently leading a major modernization initiative migrating a legacy SAP Commerce monolith to a distributed Spring Boot architecture, decoupling services based on traffic patterns and security boundaries. In this role, I design reusable core capabilities, including a dynamic rules engine (<a href="/case-studies/decision-as-a-service" class="print-no-link">Decision-as-a-Service</a> powered by Drools) and scalable service foundations.</p>
+    <p>My engineering philosophy heavily emphasizes performance and system reliability. By implementing full-page caching (EHCache) and custom image proxies, I've reduced page load times to sub-second levels, enabling platforms to reliably absorb 3× campaign traffic spikes (peaking at 60–70 page-request RPS) directly from cache without horizontal scaling.</p>
     <p>I've also delivered complex database migrations (<a href="/case-studies/sap-commerce-hana-to-mysql-migration" class="print-no-link">SAP HANA to Aurora MySQL</a>), established zero-downtime CI/CD pipelines, and built event-driven integrations using Kafka to connect enterprise systems like SAP CDP and Emarsys.</p>
-    <p>As an engineering leader, I act as an internal technical consultant across parallel projects. I enjoy leading engineering teams, mentoring developers, and establishing the technical standards that drive long-term business growth.</p>
-
-contact:
-  email: "yusuf@adiputera.id"
-  location: "Jakarta, Indonesia"
-  linkedin_url: "https://www.linkedin.com/in/yusuf-adiputera"
-
-social:
-  - name: "GitHub"
-    icon: "github"
-    url: "https://github.com/adiputera"
-  - name: "Stack Overflow"
-    icon: "stackoverflow"
-    url: "https://stackoverflow.com/users/3603194/adiputera"
-  - name: "SAP Community"
-    icon: "sap"
-    url: "https://community.sap.com/t5/user/viewprofilepage/user-id/14778"
-  - name: "About.me"
-    icon: "link"
-    url: "https://about.me/adiputera"
+    <p>As an engineering leader, I lead and upskill 12 engineers, act as an internal technical consultant across parallel projects, and establish the technical standards that drive long-term business growth.</p>
 
 ui:
   buttons:
@@ -100,43 +81,25 @@ breadcrumb:
   skills: "Skills"
   full: "Full Version"
 
-summary: |
-  I'm a Lead Software Engineer with more than 8 years of experience specializing in Java and Spring Framework architecture, enterprise e-commerce platforms, and distributed systems. I've designed and delivered enterprise-scale platforms for Astra Group (PT Astra International Tbk, IDX:ASII — Indonesia's largest diversified conglomerate), including seva.id, auto2000.co.id, and motorkux.id.
-
-  I'm currently leading a major modernization initiative migrating a legacy SAP Commerce monolith to a distributed Spring Boot ecosystem. In this role, I design reusable core capabilities, including a dynamic rules engine (<a href="/case-studies/decision-as-a-service" class="print-no-link">Decision-as-a-Service</a>) and scalable service foundations.
-
-  My engineering philosophy heavily emphasizes performance and system reliability. By implementing full-page caching (EHCache) and custom image proxies, I've reduced page load times to sub-second levels and ensured platforms can reliably handle 3× traffic spikes.
-
-  I've also delivered complex database migrations (<a href="/case-studies/sap-commerce-hana-to-mysql-migration" class="print-no-link">SAP HANA to Aurora MySQL</a>), established zero-downtime CI/CD pipelines, and built event-driven integrations using Kafka to connect enterprise systems like SAP CDP and Emarsys.
-
-  As an engineering leader, I act as an internal technical consultant across parallel projects. I enjoy leading engineering teams, mentoring developers, and establishing the technical standards that drive long-term business growth.
-
 skills:
   - category: "Languages"
-    items: "Java (8–17, 21+ features), JavaScript, TypeScript"
+    items: "Java (8–17, 21 Virtual Threads), JavaScript, TypeScript"
   - category: "Frameworks & Platforms"
-    items: "SAP Commerce (Hybris), Spring Boot, Spring MVC, Quarkus 3, Azure Function App, SAP Customer Data Platform (SAP CDP), SAP Engagement Cloud (formerly SAP Emarsys)"
+    items: "Spring Boot, Spring Security, Spring Data JPA/Hibernate, Spring MVC, Quarkus 3, SAP Commerce (Hybris), Azure Function App, SAP Customer Data Platform (SAP CDP), SAP Engagement Cloud (formerly SAP Emarsys)"
   - category: "Architecture & Integration"
     items: "Distributed Systems, REST API, Event-Driven Architecture, DSL Design, OAuth2"
   - category: "Tools & Infrastructure"
-    items: "Kafka, Apache Solr, Drools, Redis, Azure DevOps, Jenkins, Docker, AKS, Git"
+    items: "Kafka, Apache Solr, Drools, Redis, Azure DevOps, Jenkins, Docker, Azure AKS, AWS EKS, SonarQube, Git"
 
 achievements:
-  - "Leading the enterprise-wide migration from a legacy SAP Commerce monolith to a scalable, distributed Spring Boot ecosystem across 3 parallel business domains."
-  - "Led the engineering teams for motorkux.id (2021–Present) and seva.id marketplace (2019–2021)"
-  - "Contributed to the core development of the seva.id property platform (2018–2019)"
-  - "Received the internal \"Best Project Development Quality\" award (2024)"
-  - "Diagnosed 10× request amplification on SAP Commerce Accelerator via Datadog (20–30 inbound RPS saturating 200–300 internal ops/sec). Implemented EHCache full-page caching, reducing internal operations by ~70-85% and P95 latency from 2.1s to ~800ms, enabling 3× traffic absorption without horizontal scaling."
-  - "Integrated SAP Customer Data Platform (CDP) and SAP Emarsys for unified customer profiles and marketing (2025)"
-  - "Designed and implemented a comprehensive Permission-Based Access Control (PBAC) framework, with fine-grained permissions on top of role assignment, to govern service-level authorization and secure access lifecycles."
-  - "Built a custom image proxy service to dramatically reduce payload sizes and bandwidth (2024)"
-  - "Designed a <a href='/case-studies/decision-as-a-service' class='print-no-link'>Decision-as-a-Service</a> platform that lets business teams author new pricing, promotion, and eligibility rules directly, without backend deploys. The engine is intentionally generic: it doesn't know what a Customer or Product is, it just evaluates conditions on whatever data the client sends in. That's why new rules onboard without engineering work. Backend involvement is only needed for genuinely new categories of rule logic, which is rare."
-  - "Developed location-based custom promotion modules in SAP Commerce (2023)"
+  - "Leading the enterprise-wide migration from a legacy SAP Commerce monolith to a distributed Spring Boot architecture, decoupling services based on traffic patterns and authentication boundaries across 3 parallel business domains."
+  - "Led the engineering teams delivering high-availability platforms for motorkux.id (serving 1.5M–2M+ MAU) and seva.id marketplace."
+  - "Received the internal \"Best Project Development Quality\" award (2024) by enforcing SonarQube quality gates and automated CI/CD vulnerability scanning."
+  - "Designed a domain-agnostic <a href='/case-studies/decision-as-a-service' class='print-no-link'>Decision-as-a-Service</a> platform powered by Apache Drools to evaluate eligibility rules across multiple applications without backend deployments."
+  - "Diagnosed 10× request amplification on SAP Commerce Accelerator via Datadog (20–30 inbound RPS triggering 200–300 internal ops/sec); implemented EHCache full-page caching, reducing internal operations by ~70–85% and P95 latency from 2.1s to ~800ms, enabling the monolithic storefront to absorb 3× campaign traffic spikes (up to 60–70 page-request RPS) directly from cache without horizontal scaling."
+  - "Built a custom image proxy service, reducing image payload size by up to 80% and saving bandwidth across high-traffic platforms (2024)."
   - "Executed large-scale database migrations from <a href='/case-studies/sap-commerce-hana-to-mysql-migration' class='print-no-link'>SAP HANA to MySQL</a> across multiple projects (2019–2020)."
-  - "Led enterprise-wide SAP Commerce platform upgrades (2020–2022)"
-  - "Established automated zero-downtime CI/CD pipelines using Jenkins and Azure DevOps (2018–2022)"
-  - "Optimized storefront rendering by implementing CMS component lazy loading and JSP performance tuning"
-  - "Mentored the next generation of engineers by conducting 4 internal SAP Commerce bootcamps, training 30+ engineers in Java, Spring MVC, and platform fundamentals."
+  - "Conducted 4 internal bootcamp batches (2021–2022), mentoring and training 30+ engineers in OOP, Java fundamentals, Spring Framework, and SAP Commerce fundamentals."
 
 education:
   - degree: "Bachelor's Degree in Computer Science"
@@ -178,63 +141,50 @@ experience:
     end_display: "Present"
     duration: "Apr 2020 - Present"
     description_html: |
-      <p>Lead architecture and evolution of enterprise-scale e-commerce platforms, driving modernization from monolithic SAP Commerce systems to a scalable distributed ecosystem across multiple business domains.</p>
+      <p>Lead architecture and technical evolution of enterprise platforms across Astra Group, spearheading modernization from monolithic SAP Commerce systems to a scalable, distributed Spring Boot architecture across multiple business domains.</p>
 
       <h4>Architecture &amp; Platform Ownership</h4>
       <ul>
-        <li>Designed and implemented the core platform layer for enterprise-scale commerce; co-defined service boundaries and integration contracts with the Solution Architect.</li>
-        <li>Owned the shared core layer that core, CMS, and product services depend on.</li>
-        <li>Established service boundaries, platform standards, and long-term system evolution strategy.</li>
-        <li>Built reusable platform capabilities including rules engine and shared infrastructure components.</li>
+        <li>Architected and maintained the shared multi-module core library providing foundational commerce capabilities, domain models, and common services across 3 product teams.</li>
+        <li>Co-defined service boundaries and integration contracts with the Solution Architect, decoupling monolithic dependencies based on traffic patterns and authentication boundaries.</li>
+        <li>Designed reusable core platform capabilities, including a domain-agnostic rules engine (<a href="/case-studies/decision-as-a-service" class="print-no-link">Decision-as-a-Service</a>) powered by Apache Drools to evaluate business eligibility rules without backend deployments.</li>
       </ul>
 
       <h4>Platform Modernization</h4>
       <ul>
-        <li>Leading the enterprise-wide migration from SAP Commerce monolith to a Spring Boot–based distributed architecture.</li>
-        <li>Technical authority for the core platform library consumed by 3 product teams across multiple business domains.</li>
-        <li>Defined engineering standards and implementation guidelines for distributed systems.</li>
+        <li>Leading the enterprise-wide modernization migrating legacy SAP Commerce monoliths to a distributed Spring Boot architecture across parallel business domains.</li>
+        <li>Served as the technical authority for the core platform library and distributed architecture standards adopted across product teams.</li>
+        <li>Led enterprise platform upgrades across SAP Commerce systems (versions 6.6 through 2205).</li>
+        <li>Containerized Spring Boot services running on Azure Kubernetes Service (AKS) and AWS EKS.</li>
       </ul>
 
       <h4>Scalability &amp; Performance Engineering</h4>
       <ul>
-        <li>Diagnosed 10× request amplification on SAP Commerce Accelerator via Datadog (20–30 inbound RPS to 200–300 internal ops/sec).</li>
-        <li>Implemented EHCache full-page caching with selective invalidation, reducing internal operations by ~70-85% and P95 latency from 2.1s to ~800ms.</li>
-        <li>Improved system resilience to handle 3× traffic spikes without downtime or horizontal scaling.</li>
-        <li>Reduced image payload size by up to 80% through custom image proxy service.</li>
-        <li>Optimized storefront performance via CMS lazy loading and rendering improvements.</li>
+        <li>Diagnosed 10× request amplification on SAP Commerce Accelerator via Datadog (20–30 inbound RPS triggering 200–300 internal ops/sec); implemented EHCache full-page caching with selective invalidation, reducing internal operations by ~70–85% and P95 latency from 2.1s to ~800ms, enabling the monolithic storefront to absorb 3× campaign traffic spikes (up to 60–70 page-request RPS) directly from cache without horizontal scaling.</li>
+        <li>Built a custom image proxy service, reducing image payload size by up to 80% and saving substantial bandwidth across high-traffic platforms.</li>
+        <li>Optimized storefront frontend rendering via CMS lazy-loading strategies.</li>
       </ul>
 
-      <h4>Security &amp; Access Control</h4>
+      <h4>Security &amp; Code Quality</h4>
       <ul>
-        <li>Designed JWT/OAuth2-based access control across distributed services using a Permission-Based Access Control (PBAC) model, where API endpoints are secured by granular permissions via custom <code>@Secured</code> annotations rather than broad roles.</li>
-        <li>Implemented a Redis-backed access-token cache with DB fallback for validity checks, and time-bounded role grants.</li>
+        <li>Designed Spring Security JWT/OAuth2 access control across distributed services using a Permission-Based Access Control (PBAC) model with custom <code>@Secured</code> annotations.</li>
+        <li>Implemented a Redis-based token blacklist with Spring Security to handle immediate JWT revocation on user logout.</li>
+        <li>Set up SonarLint in developer IDEs and enforced SonarQube quality gates in CI/CD with automated vulnerability scanning (Best Project Development Quality award, 2024).</li>
       </ul>
 
       <h4>Enterprise Integration</h4>
       <ul>
-        <li>Contributed to SAP Customer Data Platform (SAP CDP) and SAP Emarsys implementation for unified customer data and marketing automation.</li>
+        <li>Engineered event-driven data pipelines via Kafka to synchronize customer profiles, transactions, and marketing events between SAP Commerce, SAP Customer Data Platform (CDP), and SAP Emarsys.</li>
       </ul>
 
-      <h4>Engineering Leadership &amp; Technical Influence</h4>
+      <h4>Engineering Leadership</h4>
       <ul>
-        <li>Led a team of up to 12 engineers delivering end-to-end platform development.</li>
-        <li>Acted as internal technical consultant across multiple teams, providing architectural guidance and solution design for parallel projects.</li>
-        <li>Drove cross-team technical alignment, ensuring consistency in architecture, standards, and best practices.</li>
-        <li>Mentored engineers and senior developers on system design, performance, and scalable architecture.</li>
-        <li>Collaborated with product, infrastructure, and enterprise integration teams to align technical solutions with business goals.</li>
-        <li>Owned CI/CD pipeline design and deployment strategy across Azure DevOps and Jenkins.</li>
-        <li>Awarded <strong>Best Project Development Quality (2024)</strong>.</li>
+        <li>Led a team of up to 12 engineers, mentoring and upskilling developers from full-stack into specialized backend engineers within the Spring Boot ecosystem.</li>
+        <li>Acted as internal technical consultant across multiple teams, providing architectural guidance and solution design for parallel digital projects.</li>
+        <li>Conducted 4 internal bootcamp batches (2021–2022), mentoring and training 30+ engineers in OOP, Java fundamentals, Spring Framework, and SAP Commerce fundamentals.</li>
       </ul>
 
-      <h4>Selected Achievements</h4>
-      <ul>
-        <li>Delivered <strong>motorkux.id</strong> go-live (2022) and <strong>seva.id marketplace</strong> launch (2020) with payment, shipping, and 3rd-party integrations.</li>
-        <li><strong>Decision-as-a-Service.</strong> Designed a <a href="/case-studies/decision-as-a-service" class="print-no-link">Decision-as-a-Service</a> platform that lets business teams author and ship new pricing, promotion, and eligibility rules directly, without going through backend release cycles. The key design choice was keeping the engine intentionally generic: it doesn't know what a Customer or Product is, it just evaluates conditions on whatever data the client sends in. That's the invariant that lets new rules onboard without engineering work. Backend involvement is bounded to genuinely new categories of rule logic (such as adding a new type of condition), which is rare and easy to distinguish from "add a new rule."</li>
-        <li>Led multiple SAP Commerce upgrades across enterprise platforms (seva.id, auto2000, motorkux.id - versions 6.6 → 2205).</li>
-        <li>Developed custom promotion engine supporting location-based quota without coupon dependency.</li>
-      </ul>
-
-      <p><strong>Technology Stack:</strong> Java, Spring Boot, Spring MVC, Distributed Systems Architecture, SAP Commerce (Hybris), Drools, EHCache, Kafka, Redis, SAP CDP, SAP Emarsys, Azure DevOps, Jenkins, Docker, AKS, Azure Function App, TypeScript.</p>
+      <p class="tech-stack"><strong>Technology Stack:</strong> Java (8–17, 21 Virtual Threads), Spring Boot, Spring Security, Spring Data JPA/Hibernate, Spring MVC, Distributed Systems Architecture, SAP Commerce (Hybris), Apache Drools, EHCache, Kafka, Redis, Azure AKS, AWS EKS, SonarQube, Docker, TypeScript.</p>
 
   - title: "Tech Lead & DevOps Engineer"
     company: "PT Astra International Tbk (via PT Xsis Mitra Utama)"
@@ -257,8 +207,8 @@ experience:
       <h4>DevOps &amp; System Reliability</h4>
       <ul>
         <li>Transitioned manual deployment processes to automated CI/CD pipelines using Azure DevOps and Jenkins across all environments.</li>
-        <li>Served on the production deployment team, handling zero-downtime releases.</li>
-        <li>Traced and resolved complex bugs to maintain high availability for customer-facing platforms.</li>
+        <li>Executed zero-downtime production deployments and maintained system stability for major e-commerce flash sales and automotive product launches.</li>
+        <li>Traced and resolved production-critical defects to ensure uninterrupted customer experience.</li>
       </ul>
 
       <h4>System Integration</h4>

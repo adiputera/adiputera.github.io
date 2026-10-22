@@ -1,18 +1,18 @@
 ---
 layout: article
 title: "Designing a Decision-as-a-Service Platform"
-description: "The design constraints and trade-offs behind a two-service decisioning platform with a custom JSON-to-DRL DSL and Kafka-driven hot-reload, allowing business teams to ship rules without backend deploys."
+description: "The design constraints and trade-offs behind a two-service Decision-as-a-Service platform with a custom JSON-to-DRL DSL and Kafka-driven hot-reload to evaluate eligibility rules across multiple applications."
 date: 2026-06-17
-date_modified: 2026-06-19
-keywords: "Decision-as-a-Service, Drools, DSL design, system design, architecture design, Quarkus, Java 25, Kafka, database, Kubernetes, microservices, decisioning engine, business rules"
+date_modified: 2026-10-23
+keywords: "Decision-as-a-Service, Drools, DSL design, system design, architecture design, Quarkus, Java 25, Kafka, database, Kubernetes, microservices, decisioning engine, business rules, eligibility rules"
 permalink: /case-studies/decision-as-a-service
 category: case-study
 tags: [drools, java, microservices]
 breadcrumb: "Case Studies"
 breadcrumb_url: /case-studies/
 breadcrumb_short: "Decision-as-a-Service"
-snippet: "The design constraints and trade-offs behind a two-service Decision-as-a-Service platform with a custom JSON-to-DRL DSL — so business teams can ship rules without engineers in the loop."
-snippet_id: "Constraint dan trade-off desain di balik platform Decision-as-a-Service dua-layanan dengan DSL JSON-to-DRL kustom — agar tim bisnis bisa merilis aturan baru tanpa harus melibatkan engineer."
+snippet: "The design constraints and trade-offs behind a two-service Decision-as-a-Service platform with a custom JSON-to-DRL DSL — evaluating multi-application eligibility rules without backend deploys."
+snippet_id: "Constraint dan trade-off desain di balik platform Decision-as-a-Service dua-layanan dengan DSL JSON-to-DRL kustom — mengevaluasi aturan eligibility lintas aplikasi tanpa deploy backend."
 image: /images/articles/case-study-decision-as-a-service/cover.webp
 og_image_width: 1024
 og_image_height: 1024
@@ -25,19 +25,21 @@ mermaid: true
 
 ## The Design Problem
 
-Across the platforms I work on, every new business rule followed the same loop. A business team would describe what they wanted, a backend engineer would translate it into a Java class and an action handler, the rule got hard-coded into a service, and the next release window would push it to production. A rule change — even a value tweak — was a code change that needed a release.
+Across the platforms I work on, multiple applications—e-commerce portals, loyalty portals, and CRM systems—constantly need to evaluate **eligibility rules**. Whether verifying if a customer qualifies for a premium service tier, determining eligibility for special rewards, or checking prerequisite account criteria, every new rule followed the same frustrating loop.
 
-Different teams had started building their own Drools integrations, each with the same general shape but drifting independently. Engineering was quietly becoming the bottleneck for what were really business decisions.
+A business team would describe what they wanted, a backend engineer would translate it into Java classes and conditional logic, the rule got hard-coded into that specific service, and the next release window would push it to production. A rule change — even a threshold tweak or an updated eligibility criterion — was a code change that needed a release.
 
-The problem wasn't that rules were hard to write. The problem was that the system design made every rule change a software delivery event.
+To make matters worse, different application teams had started building their own isolated Drools integrations, each with the same general shape but drifting independently. Engineering was quietly becoming the bottleneck for what were fundamentally business eligibility policies.
+
+The problem wasn't that rules were hard to write. The problem was that the system design made every rule change a software delivery event across disparate codebases.
 
 ## Design Constraints
 
 Three constraints shaped every subsequent decision:
 
-- No code change to the platform itself is needed for a new rule within the existing operator set — not a new fact type, not a new action shape. The consuming team still builds whatever client application makes sense for them — a CMS, a backoffice tool, an internal admin page — and that client defines the attributes, types, and rule shapes for their domain. The platform provides the API; the client team decides how to use it.
-- The platform stays small and boring — one job, done well.
-- The read path (high evaluation traffic) must scale independently from the write path (occasional authoring).
+- No code change to the platform itself is needed for a new rule within the existing operator set — not a new fact type, not a new action shape. The consuming team still builds whatever client application makes sense for them — a CMS, a backoffice tool, an internal admin portal — and that client defines the attributes, types, and rule shapes for their domain. The platform provides the evaluation API; the client application decides what facts to submit and how to handle the result.
+- The platform stays small and boring — one job, done well: evaluating eligibility rules and returning decisions.
+- The read path (high evaluation traffic from multiple client applications) must scale independently from the write path (occasional rule authoring).
 
 That last constraint ended up shaping the whole architecture.
 
@@ -77,19 +79,19 @@ The DSL is designed to map a business user's mental model into a structured JSON
 To understand the DSL, start with what a rule looks like in plain language:
 
 ```
-User.accountStatus = "ACTIVE"
+Customer.accountStatus = "ACTIVE"
 AND
-(Transaction.amount > 10000 OR Transaction.riskScore > 80)
+(Customer.tier = "GOLD" OR Transaction.monthlySpend >= 10000000)
 ```
 
 This is a tree. The root operator is `AND`, with two children:
 
 ```text
 AND
-├── User.accountStatus = "ACTIVE"
+├── Customer.accountStatus = "ACTIVE"
 └── OR
-    ├── Transaction.amount > 10000
-    └── Transaction.riskScore > 80
+    ├── Customer.tier = "GOLD"
+    └── Transaction.monthlySpend >= 10000000
 ```
 
 The first child is a leaf condition — one object, one attribute, one operator, one value. The second child is itself a subtree with `OR` as its operator and two leaf conditions underneath. The DSL maps this tree directly into JSON:
@@ -102,7 +104,7 @@ The first child is a leaf condition — one object, one attribute, one operator,
     "operator": "AND",
     "children": [
       { 
-        "object": "User", 
+        "object": "Customer", 
         "attribute": "accountStatus",
         "operator": "EQUAL", 
         "value": "ACTIVE" 
@@ -111,31 +113,32 @@ The first child is a leaf condition — one object, one attribute, one operator,
         "operator": "OR",
         "children": [
           { 
-            "object": "Transaction", 
-            "attribute": "amount",
-            "operator": "MORE_THAN", 
-            "value": 10000 
+            "object": "Customer", 
+            "attribute": "tier",
+            "operator": "EQUAL", 
+            "value": "GOLD" 
           },
           { 
             "object": "Transaction", 
-            "attribute": "riskScore",
-            "operator": "MORE_THAN", 
-            "value": 80 
+            "attribute": "monthlySpend",
+            "operator": "MORE_THAN_OR_EQUAL", 
+            "value": 10000000 
           }
         ]
       }
     ]
   },
   "action": { 
-    "status": "FLAGGED", 
-    "reason": "High value or high risk transaction" 
+    "eligible": true, 
+    "serviceTier": "EXPRESS_PRIORITY", 
+    "reason": "Active customer with Gold tier or qualifying monthly spend" 
   }
 }
 ```
 
 Every node is either a logical operator (`AND`, `OR`) with children, or a leaf condition with an object, attribute, operator, and value. The nesting can go as deep as the rule requires. There are no Java types to model, no schema to migrate when a new attribute shows up, and no DRL to write by hand.
 
-The action is arbitrary JSON. The platform doesn't interpret it — the client chooses the shape that fits the consuming service. It might be `"allow"`, `{ "riskLevel": "HIGH" }`, `{ "discount": 15 }`, a nested structure, or even a list. As long as it's valid JSON, the engine returns it untouched. This keeps the platform's scope narrow: it decides, it doesn't act.
+The action is arbitrary JSON. The platform doesn't interpret it — the client chooses the shape that fits the consuming service. It might be `"allow"`, `{ "eligible": true, "serviceTier": "EXPRESS_PRIORITY" }`, `{ "status": "APPROVED", "routing": "AUTO" }`, a nested structure, or even a list. As long as it's valid JSON, the engine returns it untouched. This keeps the platform's scope narrow: it decides eligibility, it doesn't execute actions or mutate state.
 
 ### Compiling JSON to DRL
 
@@ -164,13 +167,14 @@ This approach trades away some of Drools' built-in Rete network optimizations fo
 
 ### Operators
 
-There are 32 operators across 8 categories. The set is small enough that authors can learn it, big enough that I haven't needed to add a new one in months.
+There are 36 operators across 9 categories. The set is small enough that authors can learn it, big enough that I haven't needed to add a new one in months.
 
 | Category | Operators |
 |----------|-----------|
 | Logical | `AND`, `OR` |
 | Equality | `EQUAL`, `NOT_EQUAL`, `EQUALS_IGNORE_CASE`, `OBJECT_EQUALS` |
 | Comparison | `MORE_THAN`, `LESS_THAN`, `MORE_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL` |
+| Temporal | `BEFORE`, `BEFORE_OR_EQUALS`, `AFTER`, `AFTER_OR_EQUALS` |
 | Collection | `IN`, `NOT_IN` |
 | Null/Empty | `NULL`, `NOT_NULL`, `EMPTY`, `NOT_EMPTY` |
 | String | `CONTAINS`, `NOT_CONTAINS`, `STARTS_WITH`, `ENDS_WITH`, `MATCHES`, `NOT_MATCHES` |
@@ -190,22 +194,22 @@ Same idea, two different scopes. The notation works recursively through nested o
 
 ### Multiple Facts of the Same Type
 
-If the caller sends multiple facts of the same type in one evaluation, the platform groups them into an array automatically:
+If the caller sends multiple facts of the same type in one evaluation (for example, evaluating multiple submitted documents, items, or records against an eligibility criteria), the platform groups them into an array automatically:
 
 | Notation | Behaviour |
 |----------|-----------|
-| `product` | Single-object evaluation. Uses the last one if more were sent. |
-| `product[]` | All products must match. |
-| `product[?]` | At least one product must match. |
+| `item` | Single-object evaluation. Uses the last one if more were sent. |
+| `item[]` | All items must match. |
+| `item[?]` | At least one item must match. |
 
 The system handles mismatches between rule expectations and evaluation data gracefully:
 
 | Rule Expects | Data Sent | Behaviour |
 |-------------|-----------|-----------|
-| Single (`product`) | 1 product | Direct evaluation |
-| Single (`product`) | 2+ products | Uses the last product |
-| Array (`product[]` / `product[?]`) | 1 product | Wraps as single-element array |
-| Array (`product[]` / `product[?]`) | 2+ products | Evaluates as array |
+| Single (`item`) | 1 item | Direct evaluation |
+| Single (`item`) | 2+ items | Uses the last item |
+| Array (`item[]` / `item[?]`) | 1 item | Wraps as single-element array |
+| Array (`item[]` / `item[?]`) | 2+ items | Evaluates as array |
 
 This means rule authors don't need to coordinate with callers about cardinality. The engine adapts. However, silently evaluating only the last object when multiple are sent to a single-object rule is a deliberate compatibility trade-off to prevent evaluation failures. Client engineers must be aware that array ordering becomes semantic in this edge case, and they should ideally align their payload shapes with the rule's expectations — after all, it is the client team itself that authors the rules for its domain.
 
@@ -228,11 +232,11 @@ stateDiagram-v2
 
 The `hasPendingChanges` flag tracks whether a published rule has been edited since its last publish. This gives authors a safe workflow: they can iterate on a rule without affecting what's live, then explicitly publish when ready. Unpublishing deletes the compiled DRL (while keeping the JSON definition intact) and notifies the Evaluation Service to rebuild without it.
 
-Rules can also carry optional `startDate` and `endDate` fields for time-bounded validity — temporary access grants, compliance windows, or promotional campaigns that should only fire during a specific period. If these fields are not provided, the engine simply skips the temporal boundary checks. Because these bounds are compiled as real pattern constraints outside the `eval()` block (as shown earlier), activation and expiry are enforced dynamically at evaluation time without requiring scheduled rebuild events.
+Rules can also carry optional `startDate` and `endDate` fields for time-bounded validity — temporary eligibility windows, seasonal qualification criteria, compliance periods, or time-sensitive operational policies that should only apply during a specific period. If these fields are not provided, the engine simply skips the temporal boundary checks. Because these bounds are compiled as real pattern constraints outside the `eval()` block (as shown earlier), activation and expiry are enforced dynamically at evaluation time without requiring scheduled rebuild events.
 
 ### Multi-Tenant Isolation
 
-Each consuming application gets its own `appName`. Rules and DRL files are scoped by this identifier. The engine strictly scopes evaluations to that specific application, meaning two tenants sharing the same platform never see each other's rules. The isolation is at the data level, not just at the API level.
+Each consuming application (such as e-commerce portals, loyalty portals, or CRM systems) gets its own `appName`. Rules and DRL files are scoped by this identifier. The engine strictly scopes evaluations to that specific application, meaning multiple tenants sharing the same platform never see each other's rules. The isolation is at the data level, not just at the API level.
 
 A major design tension in this multi-tenant architecture is how to hold the rules in memory. There are two viable strategies:
 
@@ -250,19 +254,19 @@ Once a rule is published, calling code sends facts and gets back actions. The te
   "date": "2026-06-15T10:00:00Z",
   "factAttributes": [
     { 
-      "type": "User", 
+      "type": "Customer", 
       "attributes": 
         { 
-          "accountStatus": "ACTIVE" 
+          "accountStatus": "ACTIVE",
+          "tier": "SILVER" 
         }
     },
     { 
       "type": "Transaction", 
       "attributes": 
         { 
-          "amount": 15000,
-          "riskScore": 45,
-          "country": "SG"
+          "monthlySpend": 15000000,
+          "city": "JAKARTA"
         }
     }
   ]
@@ -276,8 +280,9 @@ If the rule matches, the response is:
   "actions": 
     [ 
       { 
-        "status": "FLAGGED", 
-        "reason": "High value or high risk transaction" 
+        "eligible": true, 
+        "serviceTier": "EXPRESS_PRIORITY", 
+        "reason": "Active customer with Gold tier or qualifying monthly spend" 
       }
     ]
 }
@@ -299,19 +304,19 @@ The Evaluation Service returns a JSON decision payload. It does not perform the 
 
 It would have been easy to let rules trigger HTTP callbacks or emit follow-up Kafka messages — "the rule fires AND the engine performs the action." I didn't.
 
-There are two reasons for this. First, it preserves the domain-agnostic design. The moment the engine is responsible for performing an action—like calling a Payment API or sending an email—it suddenly needs to know about external domains, credentials, and API contracts. By simply returning a decision, it remains decoupled.
+There are two reasons for this. First, it preserves the domain-agnostic design. The moment the engine is responsible for performing an action—like calling an external loyalty API, provisioning an account privilege, or dispatching an email notification—it suddenly needs to know about external domains, credentials, and API contracts. By simply returning an eligibility decision, it remains completely decoupled.
 
-Second, it makes evaluations safely retriable. If the engine's action was to make an HTTP call to grant a user a 20% discount code, a simple network timeout and HTTP retry from the caller could cause the engine to fire the action twice, giving the user two discount codes. By ensuring the engine only calculates a decision without mutating any state, clients can safely retry their evaluation requests as many times as they need. The engine just evaluates the data and returns a decision; the caller owns the responsibility of safely executing the result.
+Second, it makes evaluations safely retriable. If the engine's action was to make an HTTP call to mutate external state (such as provisioning access or dispatching an approval event), a simple network timeout and HTTP retry from the caller could cause the engine to fire the action twice. By ensuring the engine only calculates a decision without mutating any state, clients across various applications can safely retry their evaluation requests as many times as they need. The engine just evaluates facts against criteria and returns an eligibility decision; the caller owns the responsibility of safely executing the outcome.
 
 The smaller scope is a feature, not a limitation.
 
 ### Why the Engine Doesn't Know the Domain
 
-This is the invariant that makes "no engine updates per new rule" actually true. There are no Java types for User, Transaction, or Document on the engine side. Facts come in as generic `{ type, attributes }` records and rules reference fields by name.
+This is the invariant that makes "no engine updates per new rule" actually true across different applications. There are no Java types for Customer, Transaction, Application, or Document on the engine side. Facts come in as generic `{ type, attributes }` records and rules reference fields by name.
 
-The moment a domain is modeled into the engine, every new business concept needs code changes to teach the engine about it. Keeping the engine generic moves all the domain knowledge to the client side, where it belongs anyway.
+The moment a domain is modeled into the engine, every new business concept or application onboarding needs code changes to teach the engine about it. Keeping the engine generic moves all domain knowledge to the client side, where it belongs anyway.
 
-The trade-off is that the author has to think in attribute names rather than typed classes. In practice, that's exactly how a non-engineer already thinks about a rule — "if the user's account status is ACTIVE" rather than "if User.getAccountStatus() equals AccountStatus.ACTIVE."
+The trade-off is that the author has to think in attribute names rather than typed classes. In practice, that's exactly how a non-engineer already thinks about an eligibility rule — "if the customer's account status is ACTIVE" rather than "if Customer.getAccountStatus() equals AccountStatus.ACTIVE."
 
 ### Failure Handling
 
@@ -346,13 +351,13 @@ I picked Quarkus over Spring Boot for fast startup and low memory footprint — 
 
 ## What the Design Enables
 
-- Platform engineering is no longer a bottleneck for new business rules. The business team owns rule authoring and the platform owns the runtime. A platform engineer is only needed to add new operators, which is very rare since the current set is comprehensive. Any backend development is strictly localized to the client applications when they need to expose new data attributes to the engine.
-- Platforms that used to maintain their own Drools integration now consume one shared platform.
-- Because the DSL is entirely domain-agnostic, the engine can be used for a wide variety of scenarios that require a decision — fraud detection, dynamic pricing, access control, routing logic, or promotional campaigns. The platform doesn't care; it just evaluates facts against conditions and returns the configured action.
-- For existing domains, a rule change goes from "release ticket, code change, deploy window" to "click publish, wait a few seconds." When a completely new domain arrives, the development effort shifts entirely to the client side — the client team defines their own schema and builds their UI, while the platform requires no changes.
+- Platform engineering is no longer a bottleneck for new business rules. Business and operations teams own rule authoring, and the platform owns the evaluation runtime. A platform engineer is only needed to add new operators, which is very rare since the current set is comprehensive. Any backend development is strictly localized to client applications when they need to expose new data attributes to the engine.
+- Multiple independent applications (e-commerce portals, loyalty portals, CRM systems) that previously built disparate rule evaluation logic now consume one shared, high-performance platform.
+- Because the DSL is entirely domain-agnostic, the engine evaluates eligibility rules across multiple applications without code changes — verifying user qualification criteria, service-tier eligibility, transaction compliance boundaries, or multi-factor operational routing. The platform doesn't care about domain entities; it evaluates input facts against published rules and returns the decision payload.
+- For existing domains, a rule change goes from "release ticket, code change, deploy window" to "click publish, wait a few seconds." When a completely new application domain arrives, the development effort shifts entirely to the client side — the consuming team defines their own attributes and builds their UI, while the core platform requires zero deployments.
 
 ## Final Thoughts
 
-This platform is small by design. It does one job — take facts, return decisions — and it does that job in a way that scales independently of the authoring side. It doesn't try to be a workflow engine. It doesn't try to be an action router. It doesn't try to be a feature flagging system.
+This platform is small by design. It does one job — take facts, evaluate eligibility rules across multiple applications, and return decisions — and it does that job in a way that scales independently of the authoring side. It doesn't try to be a workflow engine. It doesn't try to be an action router. It doesn't try to be a feature flagging system.
 
 The constraints drove the shape: read/write separation because the traffic profiles are different, a domain-agnostic DSL because the platform can't afford to know specific business objects, arbitrary actions because the engine's job ends at the decision. Every design choice traces back to one of the three constraints. When a platform is this small, that traceability is what keeps it focused on doing one job well.
