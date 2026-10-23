@@ -3,6 +3,8 @@ CLAUDE.md
 SEO_RECOMMENDATIONS.md
 FAQ.md
 FAQ_SUGGESTIONS.md
+.vscode/
+.agents/
 
 # Jekyll build directories
 _site/

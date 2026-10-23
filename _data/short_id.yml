@@ -1,41 +1,44 @@
 section_experience: "Pengalaman Profesional"
 section_courses: "Kursus Utama"
-title: "Yusuf Adiputera – Lead Software Engineer (Versi Ringkas)"
-description: "Resume ringkas Yusuf Adiputera, Lead Software Engineer dengan lebih dari 8 tahun pengalaman dalam Java, Spring Framework, dan Sistem Terdistribusi."
+title: "Yusuf Adiputera – Lead Software Engineer (Resume Profesional)"
+description: "Resume profesional Yusuf Adiputera, Lead Software Engineer dengan 8,5+ tahun pengalaman dalam Java, Spring Framework, dan Sistem Terdistribusi."
 subtitle: "Lead Software Engineer specialized in Java, Spring Framework & Sistem Terdistribusi"
 summary_html: |
-  <p>Saya seorang Lead Software Engineer dengan pengalaman lebih dari 8 tahun yang berspesialisasi dalam arsitektur Java, Spring Framework, dan sistem terdistribusi. Saya telah merancang dan mengirimkan platform berskala enterprise untuk Astra Group (PT Astra International Tbk, IDX:ASII — konglomerat terdiversifikasi terbesar di Indonesia), termasuk seva.id, motorkux.id, dan auto2000.co.id, mencakup arsitektur full-headless dan platform yang melayani jutaan pengguna aktif bulanan (MAU).</p>
-  <p>Saat ini, saya memimpin inisiatif modernisasi yang memigrasikan monolit SAP Commerce lama ke arsitektur Spring Boot terdistribusi, memisahkan layanan berdasarkan pola trafik dan batasan otentikasi. Dalam peran ini, saya merancang kapabilitas inti yang dapat digunakan kembali, termasuk dynamic rules engine (<a href="/case-studies/decision-as-a-service" class="print-no-link">Decision-as-a-Service</a> berbasis Drools) dan fondasi layanan yang skalabel.</p>
+  <p>Saya seorang Lead Software Engineer dengan pengalaman 8,5+ tahun yang berspesialisasi dalam arsitektur Java, Spring Framework, dan sistem terdistribusi. Saya telah merancang dan mengirimkan platform berskala enterprise untuk Astra Group (PT Astra International Tbk, IDX:ASII, konglomerat terdiversifikasi terbesar di Indonesia), termasuk seva.id, motorkux.id, dan auto2000.co.id, mencakup arsitektur full-headless dan platform yang melayani jutaan pengguna aktif bulanan (MAU).</p>
+  <p>Saat ini, saya memimpin inisiatif modernisasi platform enterprise yang memigrasikan monolit SAP Commerce ke arsitektur layanan terdistribusi berbasis Spring Boot. Untuk setiap platform, backend dipisahkan menjadi layanan terdistribusi mandiri berdasarkan profil trafik dan batasan autentikasi. Agar tim tidak membangun ulang fungsionalitas dasar dari nol, saya merancang <em>shared multi-module core library</em> sebagai fondasi kapabilitas <em>commerce</em> bersama yang dapat di-<em>extend</em> dan di-<em>override</em> oleh masing-masing tim produk.</p>
   <p>Sebagai pemimpin engineering, saya memimpin dan mengembangkan kompetensi 12 engineer, bertindak sebagai konsultan teknis internal lintas proyek paralel, dan menetapkan standar teknis yang mendorong pertumbuhan bisnis jangka panjang.</p>
 key_achievements:
   - label: "Lead Engineer"
     text: "Memimpin engineering untuk <i>motorkux.id</i> dan marketplace <i>seva.id</i>, menghadirkan platform berkeandalan tinggi yang melayani 1,5 jt–2 jt+ monthly active users (MAU)."
   - label: "Penghargaan"
-    text: "Menerima penghargaan internal \"Best Project Development Quality\" (2024) melalui penerapan SonarQube quality gates dan pemindaian kerentanan otomatis di CI/CD."
+    text: "Menerima penghargaan internal \"Best Project Development Quality\" (2024) atas penegakan pipeline quality gates yang ketat: zero critical security vulnerability, kelulusan SonarQube, 100% Automated Acceptance Tests, dan keandalan delivery sistem."
   - label: "Decision-as-a-Service"
     text: "Merancang platform <a href='/case-studies/decision-as-a-service' class='print-no-link'>Decision-as-a-Service</a> domain-agnostik berbasis Apache Drools untuk mengevaluasi aturan eligibility di berbagai aplikasi tanpa deploy backend."
   - label: "Performa"
     text: "Mendiagnosis amplifikasi permintaan 10× pada SAP Commerce Accelerator via Datadog; menurunkan latensi P95 dari 2,1 detik ke ~800ms via EHCache full-page caching, memungkinkan storefront monolit menyerap lonjakan trafik 3× (mencapai peak 60–70 page-request RPS) langsung dari cache tanpa penskalaan horizontal."
+  - label: "Optimasi Gambar"
+    text: "Membangun layanan proxy gambar kustom, mengurangi ukuran payload gambar hingga 80% dan menghemat bandwidth di platform bertrafik tinggi (2024)."
   - label: "Modernisasi"
-    text: "Memimpin migrasi monolit SAP Commerce ke layanan terdistribusi Spring Boot, merancang library core bersama yang diadopsi oleh 3 tim produk."
+    text: "Memimpin migrasi monolit SAP Commerce ke layanan terdistribusi Spring Boot berdasarkan profil trafik dan autentikasi, serta merancang <i>shared core commerce library</i> yang diadopsi oleh 3 tim produk independen."
   - label: "Integrasi Enterprise"
     text: "Membangun integrasi event-driven via Kafka yang menghubungkan SAP Commerce dengan SAP CDP dan Emarsys untuk profil pelanggan real-time dan otomatisasi pemasaran."
 skills:
   - category: "Bahasa"
-    items: "Java (8–17, 21 Virtual Threads), JavaScript, TypeScript"
+    items: "Java (8, 11, 17, 21), JavaScript, TypeScript"
   - category: "Framework & Library"
-    items: "Spring Boot, Spring Security, Spring Data JPA/Hibernate, Spring MVC, Apache Drools, Quarkus 3, SAP Commerce"
+    items: "Spring Boot (3.x, 4.x), Spring Security, Spring Data JPA/Hibernate, Spring MVC, Apache Drools, Quarkus 3, SAP Commerce"
   - category: "Alat & Infra"
     items: "Kafka, Redis, Azure AKS, AWS EKS, Docker, SonarQube, Azure DevOps, Jenkins, Git"
 experience:
   - title: "Lead Software Engineer"
     company: "PT Astra International Tbk"
     duration: "Apr 2020 – Sekarang"
+    tech_stack: "Java (8, 11, 17, 21), Spring Boot (3.x, 4.x), Spring Security, Spring Data JPA/Hibernate, Spring MVC, Arsitektur Sistem Terdistribusi, SAP Commerce (Hybris), Apache Drools, EHCache, Kafka, Redis, Azure AKS, AWS EKS, SonarQube, Docker, TypeScript."
     items:
       - label: "Arsitektur & Modernisasi"
         list:
-          - "Memimpin migrasi monolit SAP Commerce ke arsitektur Spring Boot terdistribusi, memisahkan layanan berdasarkan pola trafik dan batasan otentikasi."
-          - "Merancang dan mengelola library core multi-module yang menyediakan fitur commerce dasar dan domain model yang diadopsi oleh 3 tim produk."
+          - "Memimpin migrasi platform enterprise dari monolit SAP Commerce ke arsitektur layanan terdistribusi berbasis Spring Boot, memisahkan backend per project berdasarkan profil trafik dan batasan autentikasi."
+          - "Merancang dan mengelola <em>shared multi-module core library</em> yang menyediakan fondasi kapabilitas <em>commerce</em> dan domain model standar yang dapat di-<em>extend</em> dan di-<em>override</em> oleh 3 tim produk."
           - "Memimpin upgrade platform SAP Commerce di seluruh aplikasi enterprise (v6.6 ke v2205)."
       - label: "Skalabilitas & Performa"
         list:
@@ -45,7 +48,7 @@ experience:
         list:
           - "Merancang kontrol akses Spring Security JWT/OAuth2 di seluruh layanan terdistribusi menggunakan model Permission-Based Access Control (PBAC) dengan anotasi kustom @Secured."
           - "Mengimplementasikan blacklist token berbasis Redis pada Spring Security untuk menangani pencabutan JWT saat user logout."
-          - "Menerapkan SonarLint di IDE developer serta quality gate SonarQube dan pemindaian kerentanan di CI/CD (Best Project Development Quality, 2024)."
+          - "Bekerja sama dengan tim DevSecOps dan QA untuk menegakkan quality gates otomatis pada pipeline CI/CD Azure DevOps, memastikan zero high atau critical vulnerability scan, standar clean code SonarQube, 100% kelulusan Automated Acceptance Testing, serta mempertahankan skor PageSpeed 90+."
       - label: "Integrasi Enterprise & Cloud"
         list:
           - "Membangun data pipeline event-driven via Kafka untuk menyinkronkan profil pelanggan, data transaksi, dan aktivitas pemasaran antara SAP Commerce, CDP, dan Emarsys."
@@ -59,6 +62,7 @@ experience:
   - title: "Tech Lead & DevOps Engineer"
     company: "PT Astra International Tbk (via PT Xsis Mitra Utama)"
     duration: "Apr 2019 – Apr 2020"
+    tech_stack: "SAP Commerce (Hybris), Java, Spring MVC, Jenkins, Azure DevOps, SAP HANA, Aurora MySQL."
     items:
       - label: "Arsitektur Database"
         list:
@@ -70,6 +74,7 @@ experience:
   - title: "Software Developer"
     company: "PT Astra International Tbk (via PT Xsis Mitra Utama)"
     duration: "Apr 2018 – Apr 2019"
+    tech_stack: "SAP Commerce (Hybris), Java, Spring MVC, REST/SOAP APIs, OAuth."
     items:
       - label: "Pengembangan Fitur"
         list:

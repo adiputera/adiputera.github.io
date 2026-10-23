@@ -4,7 +4,7 @@ site:
   title: "Yusuf Adiputera – Lead Software Engineer"
   name: "Yusuf Adiputera"
   tagline: "Lead Software Engineer specialized in Java, Spring Framework & Sistem Terdistribusi"
-  description: "Lead Software Engineer dengan lebih dari 8 tahun pengalaman dalam Java, Spring Framework, Sistem Terdistribusi, dan Modernisasi Platform. Berlokasi di Jakarta, terbuka untuk relokasi."
+  description: "Lead Software Engineer dengan pengalaman 8,5+ tahun dalam Java, Spring Framework, Sistem Terdistribusi, dan Modernisasi Platform. Berlokasi di Jakarta, terbuka untuk relokasi."
   keywords: "Yusuf Adiputera, Yusuf Fahmi Adiputera, Lead Software Engineer, Java, Spring Boot, Spring Framework, SAP Commerce, Hybris, Distributed Systems, Apache Kafka, Drools, Jakarta Developer"
   email: "yusuf@adiputera.id"
   linkedin: "https://www.linkedin.com/in/yusuf-adiputera"
@@ -15,8 +15,8 @@ site:
   about_me: "https://about.me/adiputera"
   location: "Jakarta, Indonesia"
   summary_html: |
-    <p>Saya seorang Lead Software Engineer dengan pengalaman lebih dari 8 tahun yang berspesialisasi dalam arsitektur Java, Spring Framework, dan sistem terdistribusi. Saya telah merancang dan mengirimkan platform berskala enterprise untuk Astra Group (PT Astra International Tbk, IDX:ASII — konglomerat terdiversifikasi terbesar di Indonesia), termasuk seva.id, motorkux.id, dan auto2000.co.id, mencakup arsitektur full-headless dan platform yang melayani jutaan pengguna aktif bulanan (MAU).</p>
-    <p>Saat ini, saya memimpin inisiatif modernisasi besar yang memigrasikan monolit SAP Commerce lama ke arsitektur Spring Boot terdistribusi, memisahkan layanan berdasarkan pola trafik dan batasan otentikasi. Dalam peran ini, saya merancang kapabilitas inti yang dapat digunakan kembali, termasuk dynamic rules engine (<a href="/case-studies/decision-as-a-service" class="print-no-link">Decision-as-a-Service</a> berbasis Drools) dan fondasi layanan yang skalabel.</p>
+    <p>Saya seorang Lead Software Engineer dengan pengalaman 8,5+ tahun yang berspesialisasi dalam arsitektur Java, Spring Framework, dan sistem terdistribusi. Saya telah merancang dan mengirimkan platform berskala enterprise untuk Astra Group (PT Astra International Tbk, IDX:ASII, konglomerat terdiversifikasi terbesar di Indonesia), termasuk seva.id, motorkux.id, dan auto2000.co.id, mencakup arsitektur full-headless dan platform yang melayani jutaan pengguna aktif bulanan (MAU).</p>
+    <p>Saat ini, saya memimpin inisiatif modernisasi platform enterprise yang memigrasikan monolit SAP Commerce ke arsitektur layanan terdistribusi berbasis Spring Boot. Untuk setiap platform, backend dipisahkan menjadi layanan terdistribusi mandiri berdasarkan profil trafik dan batasan autentikasi. Agar tim tidak membangun ulang fungsionalitas dasar dari nol, saya merancang <em>shared multi-module core library</em> sebagai fondasi kapabilitas <em>commerce</em> bersama yang dapat di-<em>extend</em> dan di-<em>override</em> oleh masing-masing tim produk.</p>
     <p>Filosofi rekayasa saya sangat menekankan pada performa dan keandalan sistem. Dengan mengimplementasikan full-page caching (EHCache) dan proxy gambar kustom, saya telah mengurangi waktu muat halaman (page load) menjadi sub-detik, memungkinkan platform menyerap lonjakan trafik kampanye 3× lipat (hingga 60–70 page-request RPS) langsung dari cache tanpa penskalaan horizontal.</p>
     <p>Saya juga telah mengeksekusi migrasi database yang kompleks (<a href="/case-studies/sap-commerce-hana-to-mysql-migration" class="print-no-link">SAP HANA ke Aurora MySQL</a>), membangun pipeline CI/CD tanpa waktu henti (zero-downtime), dan membangun integrasi event-driven menggunakan Kafka untuk menghubungkan sistem enterprise seperti SAP CDP dan Emarsys.</p>
     <p>Sebagai pemimpin engineering, saya memimpin dan mengembangkan kompetensi 12 engineer, bertindak sebagai konsultan teknis internal lintas proyek paralel, dan menetapkan standar teknis yang mendorong pertumbuhan bisnis jangka panjang.</p>
@@ -83,18 +83,18 @@ breadcrumb:
 
 skills:
   - category: "Bahasa Pemrograman"
-    items: "Java (8–17, 21 Virtual Threads), JavaScript, TypeScript"
+    items: "Java (8, 11, 17, 21), JavaScript, TypeScript"
   - category: "Framework & Platform"
-    items: "Spring Boot, Spring Security, Spring Data JPA/Hibernate, Spring MVC, Quarkus 3, SAP Commerce (Hybris), Azure Function App, SAP Customer Data Platform (SAP CDP), SAP Engagement Cloud (formerly SAP Emarsys)"
+    items: "Spring Boot (3.x, 4.x), Spring Security, Spring Data JPA/Hibernate, Spring MVC, Quarkus 3, SAP Commerce (Hybris), Azure Function App, SAP Customer Data Platform (SAP CDP), SAP Engagement Cloud (formerly SAP Emarsys)"
   - category: "Arsitektur & Integrasi"
     items: "Distributed Systems, REST API, Event-Driven Architecture, DSL Design, OAuth2"
   - category: "Infrastruktur & Alat"
     items: "Kafka, Apache Solr, Drools, Redis, Azure DevOps, Jenkins, Docker, Azure AKS, AWS EKS, SonarQube, Git"
 
 achievements:
-  - "Memimpin migrasi skala enterprise dari monolit SAP Commerce lama ke arsitektur Spring Boot terdistribusi, memisahkan layanan berdasarkan pola trafik dan batasan otentikasi di 3 domain bisnis paralel."
+  - "Memimpin modernisasi enterprise yang memigrasikan monolit SAP Commerce ke layanan terdistribusi Spring Boot berdasarkan profil trafik dan autentikasi, serta merancang <i>shared core commerce library</i> yang diadopsi oleh 3 tim produk independen."
   - "Memimpin tim engineering dalam menghadirkan platform berkeandalan tinggi untuk motorkux.id (melayani 1,5 jt–2 jt+ MAU) dan marketplace seva.id."
-  - "Menerima penghargaan internal \"Best Project Development Quality\" (2024) melalui penerapan SonarQube quality gates dan pemindaian kerentanan otomatis di CI/CD."
+  - "Menerima penghargaan internal \"Best Project Development Quality\" (2024) atas penegakan pipeline quality gates yang ketat: zero critical security vulnerability, kelulusan standar SonarQube, 100% Automated Acceptance Tests, dan keandalan delivery sistem."
   - "Merancang platform <a href='/case-studies/decision-as-a-service' class='print-no-link'>Decision-as-a-Service</a> domain-agnostik berbasis Apache Drools untuk mengevaluasi aturan eligibility di berbagai aplikasi tanpa deploy backend."
   - "Mendiagnosis amplifikasi permintaan 10× pada SAP Commerce Accelerator melalui Datadog (20–30 RPS inbound memicu 200–300 operasi internal/detik); mengimplementasikan full-page caching EHCache, memangkas operasi internal sebesar ~70–85% dan latensi P95 dari 2,1 detik ke ~800ms, memungkinkan storefront monolit menyerap lonjakan trafik kampanye 3× (hingga 60–70 page-request RPS) langsung dari cache tanpa penskalaan horizontal."
   - "Membangun layanan proxy gambar kustom, mengurangi ukuran payload gambar hingga 80% dan menghemat bandwidth di platform bertrafik tinggi (2024)."
@@ -143,19 +143,12 @@ experience:
     description_html: |
       <p>Memimpin arsitektur dan evolusi teknis platform enterprise di lingkungan Astra Group, memelopori modernisasi dari sistem monolit SAP Commerce ke arsitektur Spring Boot terdistribusi yang scalable di berbagai domain bisnis.</p>
 
-      <h4>Arsitektur &amp; Kepemilikan Platform</h4>
+      <h4>Arsitektur &amp; Modernisasi Platform</h4>
       <ul>
-        <li>Merancang dan memelihara library core multi-module bersama yang menyediakan fitur commerce dasar, domain model, dan layanan bersama yang diadopsi oleh 3 tim produk.</li>
-        <li>Ikut mendefinisikan batasan layanan (service boundaries) dan kontrak integrasi bersama Solution Architect, memisahkan ketergantungan monolit berdasarkan pola trafik dan batasan otentikasi.</li>
-        <li>Merancang kapabilitas platform inti yang dapat digunakan kembali, termasuk engine evaluasi aturan domain-agnostik (<a href="/case-studies/decision-as-a-service" class="print-no-link">Decision-as-a-Service</a>) berbasis Apache Drools untuk mengevaluasi aturan eligibility tanpa deploy backend.</li>
-      </ul>
-
-      <h4>Modernisasi Platform</h4>
-      <ul>
-        <li>Memimpin modernisasi skala enterprise yang memigrasikan monolit SAP Commerce lama ke arsitektur Spring Boot terdistribusi di berbagai domain bisnis paralel.</li>
-        <li>Menjadi otoritas teknis untuk library platform inti dan standar arsitektur terdistribusi yang diterapkan di seluruh tim produk.</li>
-        <li>Memimpin upgrade platform enterprise di seluruh sistem SAP Commerce (versi 6.6 hingga 2205).</li>
-        <li>Menjalankan deployment layanan Spring Boot berbasis kontainer di Azure Kubernetes Service (AKS) dan AWS EKS.</li>
+        <li>Memimpin modernisasi enterprise yang memigrasikan monolit SAP Commerce ke arsitektur layanan terdistribusi berbasis Spring Boot, merumuskan batasan layanan (service boundaries) dan kontrak integrasi bersama Solution Architect berdasarkan pola trafik dan batasan autentikasi.</li>
+        <li>Merancang dan mengelola <em>shared multi-module core library</em> yang diadopsi oleh 3 tim produk mandiri, menyediakan model domain standar dan kapabilitas <em>commerce</em> dasar yang dirancang untuk di-<em>extend</em> serta di-<em>override</em>.</li>
+        <li>Merancang kapabilitas platform inti yang dapat digunakan kembali, termasuk engine evaluasi aturan domain-agnostik (<a href="/case-studies/decision-as-a-service" class="print-no-link">Decision-as-a-Service</a>) berbasis Apache Drools untuk mengevaluasi aturan bisnis tanpa perlu deploy backend.</li>
+        <li>Memimpin upgrade platform enterprise SAP Commerce (versi 6.6 hingga 2205) serta menerapkan kontainerisasi layanan Spring Boot di Azure Kubernetes Service (AKS) dan AWS EKS.</li>
       </ul>
 
       <h4>Skalabilitas &amp; Rekayasa Performa</h4>
@@ -169,7 +162,7 @@ experience:
       <ul>
         <li>Merancang kontrol akses Spring Security JWT/OAuth2 di seluruh layanan terdistribusi menggunakan model Permission-Based Access Control (PBAC) dengan anotasi kustom <code>@Secured</code>.</li>
         <li>Mengimplementasikan blacklist token berbasis Redis pada Spring Security untuk menangani pencabutan (revocation) JWT saat user logout.</li>
-        <li>Menerapkan SonarLint di IDE developer serta quality gate SonarQube dan pemindaian kerentanan di CI/CD (Best Project Development Quality, 2024).</li>
+        <li>Bekerja sama dengan tim DevSecOps dan QA untuk menetapkan dan menegakkan quality gates otomatis pada pipeline CI/CD Azure DevOps, memastikan zero high atau critical vulnerability scan, kepatuhan standar clean code SonarQube, 100% kelulusan Automated Acceptance Testing, serta mempertahankan skor PageSpeed 90+ pada platform publik.</li>
       </ul>
 
       <h4>Integrasi Enterprise</h4>
@@ -184,7 +177,7 @@ experience:
         <li>Menyelenggarakan 4 angkatan bootcamp internal (2021–2022), melatih dan membimbing 30+ engineer dalam OOP, fondasi Java, Spring Framework, dan fondasi SAP Commerce.</li>
       </ul>
 
-      <p class="tech-stack"><strong>Technology Stack:</strong> Java (8–17, 21 Virtual Threads), Spring Boot, Spring Security, Spring Data JPA/Hibernate, Spring MVC, Arsitektur Sistem Terdistribusi, SAP Commerce (Hybris), Apache Drools, EHCache, Kafka, Redis, Azure AKS, AWS EKS, SonarQube, Docker, TypeScript.</p>
+      <p class="tech-stack"><strong>Technology Stack:</strong> Java (8, 11, 17, 21), Spring Boot (3.x, 4.x), Spring Security, Spring Data JPA/Hibernate, Spring MVC, Arsitektur Sistem Terdistribusi, SAP Commerce (Hybris), Apache Drools, EHCache, Kafka, Redis, Azure AKS, AWS EKS, SonarQube, Docker, TypeScript.</p>
 
   - title: "Tech Lead & DevOps Engineer"
     company: "PT Astra International Tbk (via PT Xsis Mitra Utama)"

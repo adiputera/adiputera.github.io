@@ -82,6 +82,9 @@ layout: default
                         {% elsif job.description %}
                         <p>{{ job.description }}</p>
                         {% endif %}
+                        {% if job.tech_stack %}
+                        <p class="tech-stack"><strong>Technology Stack:</strong> {{ job.tech_stack }}</p>
+                        {% endif %}
                     </div>
                 </div>
             </div>

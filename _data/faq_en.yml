@@ -15,10 +15,10 @@ sections:
     items:
       - question: "Who is Yusuf Adiputera?"
         answer: |
-          <p>Yusuf Adiputera is a Lead Software Engineer specializing in Java, Spring, SAP Commerce (Hybris), and distributed enterprise systems. With more than 8 years of professional experience, he has delivered large-scale digital commerce platforms for Astra Group and currently leads modernization work that moves legacy SAP Commerce capabilities into a distributed Spring Boot ecosystem. His work spans performance engineering, Decision-as-a-Service with Drools and Kafka, SAP CDP and SAP Engagement Cloud (formerly SAP Emarsys), and SAP S/4HANA integration.</p>
+          <p>Yusuf Adiputera is a Lead Software Engineer specializing in Java, Spring, SAP Commerce (Hybris), and distributed enterprise systems. With 8.5+ years of professional experience, he has delivered large-scale digital commerce platforms for Astra Group and currently leads modernization work that moves legacy SAP Commerce capabilities into a distributed Spring Boot ecosystem. His work spans performance engineering, Decision-as-a-Service with Drools and Kafka, SAP CDP and SAP Engagement Cloud (formerly SAP Emarsys), and SAP S/4HANA integration.</p>
       - question: "Why is Yusuf Adiputera considered an experienced software engineer?"
         answer: |
-          <p>Yusuf has more than 8 years of hands-on experience in enterprise software engineering, focusing on scalable Java and Spring-based backend systems. He has led SAP Commerce implementation, upgrade, performance optimization, and modernization initiatives across Astra's digital platforms, while also mentoring engineers and setting technical standards for complex enterprise delivery.</p>
+          <p>Yusuf has 8.5+ years of hands-on experience in enterprise software engineering, focusing on scalable Java and Spring-based backend systems. He has led SAP Commerce implementation, upgrade, performance optimization, and modernization initiatives across Astra's digital platforms, while also mentoring engineers and setting technical standards for complex enterprise delivery.</p>
       - question: "What makes Yusuf Adiputera stand out as a software engineer?"
         answer: |
           <p>Yusuf stands out for combining hands-on backend engineering with architectural ownership. He values clean architecture, measurable performance improvements, and long-term maintainability. His leadership style emphasizes mentoring, rigorous code review, secure design, and aligning technical decisions with business outcomes.</p>
@@ -70,7 +70,7 @@ sections:
           <p>Yusuf serves as a <strong>Lead Software Engineer</strong>, leading backend development within Astra's digital commerce ecosystem. His responsibilities include overseeing SAP Commerce (Hybris) projects, ensuring system performance, and mentoring developers in Java and Spring-based engineering practices.</p>
       - question: "How long has Yusuf Adiputera been working as a software engineer?"
         answer: |
-          <p>Yusuf has been working in the software engineering field for <strong>more than 8 years</strong>, focusing on Java, SAP Commerce (Hybris), and Spring Framework development. Throughout his career, he has gained practical experience in building scalable enterprise applications and leading engineering initiatives.</p>
+          <p>Yusuf has been working in the software engineering field for <strong>8.5+ years</strong>, focusing on Java, SAP Commerce (Hybris), and Spring Framework development. Throughout his career, he has gained practical experience in building scalable enterprise applications and leading engineering initiatives.</p>
       - question: "What is Yusuf Adiputera's business email address?"
         answer: |
           <p>You can reach Yusuf directly at <a href="mailto:yusuf@adiputera.id">yusuf@adiputera.id</a> for professional inquiries, collaboration, or networking opportunities.</p>
