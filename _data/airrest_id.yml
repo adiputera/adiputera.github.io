@@ -1,0 +1,643 @@
+# AirREST Product Landing Page (Indonesian)
+
+meta:
+  brand: "AirREST"
+  version: "v1.19.0"
+  license: "MIT Open Source"
+  github_url: "https://github.com/adiputera/AirREST"
+  chrome_store_url: "https://chromewebstore.google.com/detail/airrest-rest-client/kpajbolnoepgalhoinilfdfpcmgbdlld"
+  releases_url: "https://github.com/adiputera/AirREST/releases"
+  releases_latest_url: "https://github.com/adiputera/AirREST/releases/latest"
+  build_docs_url: "https://github.com/adiputera/AirREST/blob/main/BUILD.md"
+  auth_matrix_url: "https://github.com/adiputera/AirREST/blob/main/AUTHORIZATION_MATRIX.md"
+  api_contract_url: "https://github.com/adiputera/AirREST/blob/main/backend/API_CONTRACT.md"
+  changelog_url: "https://github.com/adiputera/AirREST/blob/main/CHANGELOG.md"
+
+nav:
+  skip_to_content: "Langsung ke konten utama"
+  portfolio_label: "Portofolio"
+  portfolio_url: "/id"
+  items:
+    - label: "Screenshot"
+      href: "#screenshots"
+    - label: "Platform"
+      href: "#platforms"
+    - label: "Fitur"
+      href: "#features"
+    - label: "Arsitektur"
+      href: "#architecture"
+    - label: "FAQ"
+      href: "#faq"
+  cta_install: "Unduh Aplikasi"
+  menu_toggle_label: "Buka menu navigasi"
+  theme_toggle_dark: "Gelap"
+  theme_toggle_light: "Terang"
+  theme_toggle_aria: "Ubah tema warna"
+
+hero:
+  badge_version: "v1.19.0 Dirilis"
+  badge_version_template: "{tag} Dirilis"
+  badge_detail: "MIT Open Source · Desktop Native, Android & Ekstensi Chrome"
+  headline: "API Testing Studio Tanpa Cloud Lock-In atau Telemetri"
+  subheadline: "Klien API multi-tab yang utamanya dibangun sebagai aplikasi native Desktop (macOS, Windows, Linux) dan Android berbasis Tauri v2, dilengkapi ekstensi Chrome ringan sebagai pendamping. Berjalan 100% offline dengan IndexedDB atau sinkronisasi ke server Go + PostgreSQL Anda sendiri."
+  primary_cta: "Ekstensi Chrome"
+  download_cta: "Unduh Aplikasi (Releases)"
+  secondary_cta: "Lihat di GitHub"
+  tertiary_cta: "Desktop & Self-Hosting"
+  extension_note: "Ekstensi Chrome adalah klien browser pendamping (maks 30 VU, tanpa pengaturan mTLS/proxy kustom maupun NTLMv2)."
+  download:
+    picker_summary: "Semua platform & installer langsung"
+    view_all_releases: "Lihat semua rilis di GitHub"
+    view_release_template: "Lihat rilis {tag} di GitHub"
+    os_labels:
+      windows_x64: "Unduh untuk Windows (.exe)"
+      android_arm64: "Unduh untuk Android (.apk)"
+      android_x64: "Unduh untuk Android (x86_64 .apk)"
+      desktop_fallback: "Unduh Desktop (Releases)"
+      unknown: "Unduh Aplikasi (Releases)"
+    macos_formats:
+      - key: "macos_arm64"
+        label: "macOS (Apple Silicon)"
+      - key: "macos_x64"
+        label: "macOS (Intel)"
+    linux_formats:
+      - key: "linux_deb"
+        label: "Unduh .deb"
+      - key: "linux_rpm"
+        label: "Unduh .rpm"
+      - key: "linux_appimage"
+        label: "Unduh .AppImage"
+    assets:
+      - key: "windows_exe"
+        label: "Windows Installer (.exe)"
+      - key: "windows_msi"
+        label: "Windows MSI (.msi)"
+      - key: "macos_arm64"
+        label: "macOS Apple Silicon (.dmg)"
+      - key: "macos_x64"
+        label: "macOS Intel (.dmg)"
+      - key: "linux_appimage"
+        label: "Linux AppImage (.AppImage)"
+      - key: "linux_deb"
+        label: "Linux Debian / Ubuntu (.deb)"
+      - key: "linux_rpm"
+        label: "Linux Fedora / RHEL (.rpm)"
+      - key: "android_arm64"
+        label: "Android ARM64 (.apk)"
+  highlights:
+    - label: "Alur Chained Run"
+      detail: "Ekstraktor tanpa kode, aturan Run If / Skip If, polling asinkron, dan partial run"
+    - label: "Load & Stress 10k VU Native"
+      detail: "Engine Tokio + reqwest bawaan dengan analisis titik jenuh di Desktop"
+    - label: "Visual Builder + JSONC Dua Arah"
+      detail: "Komentari field JSON di Raw, tampil redup di Tree, otomatis bersih saat Send"
+    - label: "Tanpa Cloud Lock-In"
+      detail: "100% IndexedDB lokal atau server sinkronisasi Go + PostgreSQL self-hosted"
+
+studio_preview:
+  aria_label: "Pratinjau Interaktif AirREST Studio"
+  window_title: "AirREST Studio · Workspace: Production API"
+  tabs:
+    - id: "request"
+      label: "Request Builder"
+    - id: "chained"
+      label: "Chained Run"
+    - id: "scripting"
+      label: "Sandbox pm.*"
+    - id: "runner"
+      label: "Load & Stress"
+    - id: "auth"
+      label: "Auth & OIDC"
+  request_panel:
+    endpoint_label: "Preset Endpoint Interaktif"
+    presets:
+      - id: "token"
+        method: "POST"
+        url: "{{baseUrl}}/api/v1/auth/token"
+        resolved: "https://api.example.internal/api/v1/auth/token"
+        status: "200 OK"
+        latency: "42 ms"
+        size: "1.42 KB"
+        headers:
+          - key: "Content-Type"
+            val: "application/json"
+            badge: "Dari Body"
+          - key: "Authorization"
+            val: "Basic ••••••••"
+            badge: "Warisan · Collection"
+        body: |
+          {
+            // Komentar JSONC otomatis dihapus saat Send
+            "grant_type": "client_credentials",
+            "scope": "collections:write reports:sync",
+            "nonce": "{{$guid}}"
+          }
+        response: |
+          {
+            "token_type": "Bearer",
+            "expires_in": 3600,
+            "access_token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...",
+            "workspace": {
+              "mode": "cloud_sync",
+              "role": "maintainer"
+            }
+          }
+      - id: "collections"
+        method: "GET"
+        url: "{{baseUrl}}/api/v1/collections?scope={{projectId}}"
+        resolved: "https://api.example.internal/api/v1/collections?scope=proj_01J9"
+        status: "200 OK"
+        latency: "28 ms"
+        size: "3.18 KB"
+        headers:
+          - key: "Authorization"
+            val: "Bearer {{token}}"
+            badge: "Dari Auth"
+          - key: "Accept"
+            val: "application/json"
+            badge: "Manual"
+        body: |
+          // Query parameter tersinkron dua arah dengan URL bar
+          // Variabel :path dan {{env}} teresolusi secara langsung
+        response: |
+          {
+            "items": [
+              {
+                "id": "col_checkout_v2",
+                "name": "Checkout Core API",
+                "version": 14,
+                "min_role": "contributor"
+              }
+            ],
+            "sync_cursor": "2026-12-07T04:15:00Z"
+          }
+      - id: "sync"
+        method: "PUT"
+        url: "{{baseUrl}}/api/v1/environments/:envId"
+        resolved: "https://api.example.internal/api/v1/environments/env_staging"
+        status: "409 Conflict"
+        latency: "19 ms"
+        size: "0.48 KB"
+        headers:
+          - key: "Authorization"
+            val: "Bearer {{token}}"
+            badge: "Dari Auth"
+          - key: "If-Match"
+            val: "v7"
+            badge: "OCC Guard"
+        body: |
+          {
+            "name": "Staging EU",
+            "base_version": 7,
+            "variables": [
+              { "key": "GATEWAY_URL", "initial_value": "https://stg.api.internal" }
+            ]
+          }
+        response: |
+          {
+            "error": "version_conflict",
+            "message": "Versi server berada di v8. Tinjau perbedaan berdampingan.",
+            "server_version": 8,
+            "local_base_version": 7
+          }
+  chained_panel:
+    title: "Saved Chain Workflow · Provisi Order & Async Polling"
+    steps:
+      - num: "01"
+        method: "POST"
+        path: "/api/v1/orders"
+        rule: "Ekstrak $.orderId & header Location (picker JSONPath 1-klik)"
+        badge: "LULUS · 34 ms"
+      - num: "02"
+        method: "GET"
+        path: "/api/v1/orders/{{orderId}}/status"
+        rule: "Poll Until $.state == READY (Backoff eksponensial, Fail Early jika FAILED)"
+        badge: "3 PERCOBAAN"
+      - num: "03"
+        method: "POST"
+        path: "/api/v1/orders/{{orderId}}/invoice"
+        rule: "Run If {{billingEnabled}} == true · Partial Run: Run from here"
+        badge: "LULUS · 41 ms"
+    footer_note: "Mendukung override per-langkah tanpa mengubah koleksi asli, iterasi CSV/JSON, ekspor .airrest-chain.json, serta laporan JUnit XML / Markdown / HTML."
+  scripting_panel:
+    title: "Sandbox Terisolasi (Batas 2000ms · QuickJS WASM / MV3 Iframe)"
+    code: |
+      // Skrip Pre-request atau Post-response test
+      pm.test("Status adalah 200 OK", () => {
+        pm.response.to.have.status(200);
+      });
+
+      const data = pm.response.json();
+      if (data.access_token) {
+        pm.environment.set("token", data.access_token);
+      }
+
+      // Sub-request terproteksi & override auth dinamis
+      const sig = CryptoJS.HmacSHA256(pm.request.url.toString(), pm.variables.get("secret"));
+      pm.request.headers.upsert({ key: "X-Signature", value: sig.toString() });
+    results:
+      - name: "Status adalah 200 OK"
+        status: "LULUS"
+      - name: "Environment Diperbarui: {{token}}"
+        status: "SYNC"
+  runner_panel:
+    title: "Load & Stress Engine Native Desktop (Tokio + reqwest)"
+    kpis:
+      - label: "Beban Maks (Desktop)"
+        value: "10.000 VUs"
+      - label: "Latensi P95"
+        value: "118 ms"
+      - label: "Titik Jenuh"
+        value: "Tahap 14 · 4.200 VUs"
+      - label: "Status SLA"
+        value: "TEREVALUASI"
+    steps:
+      - label: "Profil Beban"
+        detail: "Fixed, Ramp Up, Spike, Peak, dan Staircase interaktif 2D (12 tahap)"
+      - label: "Sub-Mode Stress Test"
+        detail: "Penambahan VU bertahap dengan auto-stop rolling-window dan analisis saturasi 3-status"
+      - label: "Alur Berantai (Chained)"
+        detail: "Ekstraktor JSONPath / Header / Regex, Run If / Skip If, Retry & Polling"
+  auth_panel:
+    title: "13+ Skema Auth dengan Pewarisan Collection ke Request"
+    schemes:
+      - name: "OAuth 2.0 + OIDC"
+        detail: "Auth Code + PKCE, Device Flow (RFC 8628), JWT Assertion (RFC 7523), OIDC Auto-Fill"
+      - name: "JWT Bearer"
+        detail: "13 algoritma (HS*, RS*, ES*, PS*, EdDSA) dengan dukungan passphrase PEM terenkripsi"
+      - name: "AWS Signature v4"
+        detail: "Mode Header dan Query presigned, deteksi *.amazonaws.com otomatis, aturan URI S3"
+      - name: "OAuth 1.0, Digest, Hawk, EdgeGrid, ASAP, NTLM"
+        detail: "Signing RFC lengkap, Pre-Flight Auth Health & JWT Inspector, Secret Leak Guard"
+
+screenshots:
+  eyebrow: "Galeri Produk"
+  heading: "Tampilan Aktual AirREST"
+  intro: "Tangkapan layar asli dari studio AirREST di tampilan desktop dan mobile. Klik gambar mana saja untuk memperbesar."
+  zoom_hint: "Klik untuk perbesar"
+  close_label: "Tutup pratinjau"
+  prev_label: "Sebelumnya"
+  next_label: "Berikutnya"
+  placeholder_badge: "Placeholder Screenshot"
+  path_label: "File:"
+  size_label: "Ukuran ideal:"
+  slots:
+    - id: "studio"
+      layout: "wide"
+      aspect: "16 / 10"
+      title: "1. Desktop Studio Workspace"
+      dimensions: "1253 × 783 px · WebP"
+      image: "/images/airrest/screenshot-studio.webp"
+      alt: "AirREST Desktop Studio menampilkan Request Builder, Path Variables, dan Response Inspector"
+      guide: "Workspace multi-tab dengan resolusi {{stress_base_url}}, Query Params, Path Variables (:id), dan respons JSON 200 OK."
+    - id: "chained"
+      layout: "half"
+      aspect: "16 / 10"
+      title: "2. Alur Kerja Chained Run"
+      dimensions: "1254 × 784 px · WebP"
+      image: "/images/airrest/screenshot-chained-run.webp"
+      alt: "AirREST Chained Run multi-langkah dengan ekstraktor rahasia dan polling"
+      guide: "Chain Pipeline multi-langkah dengan ekstraktor rahasia {{token}}, Per-Step Overrides, Run If / Skip If, serta Retry & Async Polling."
+    - id: "stress"
+      layout: "half"
+      aspect: "16 / 10"
+      title: "3. Laporan Performance & Stress Test"
+      dimensions: "1260 × 788 px · WebP"
+      image: "/images/airrest/screenshot-stress-test.webp"
+      alt: "Laporan KPI dan analisis Breaking Point Stress Test AirREST"
+      guide: "Laporan Stress Test Native Rust Engine dengan Pre-run Setup, deteksi Breaking Point pada 130 VUs, serta metrik P90/P95/P99."
+    - id: "payload-builder"
+      layout: "half"
+      aspect: "16 / 10"
+      title: "4. Visual Payload Builder & JSONC"
+      dimensions: "1254 × 784 px · WebP"
+      image: "/images/airrest/screenshot-payload-builder.webp"
+      alt: "AirREST Visual Payload Builder menampilkan tree JSON bertipe, tanggal ISO-8601, dan field JSONC ter-comment"
+      guide: "Editor visual dua arah dengan list/object bersarang, preset tanggal ISO-8601, 7 tipe data, dan baris comment // JSONC abu-abu."
+    - id: "android"
+      layout: "phone"
+      aspect: "371 / 783"
+      title: "5. Tampilan Mobile & Android"
+      dimensions: "371 × 783 px · WebP"
+      image: "/images/airrest/screenshot-android.webp"
+      alt: "Tampilan mobile responsif AirREST menguji POST /api/orders dengan payload JSONC dan respons 201 Created"
+      guide: "UI mobile responsif dengan tab overflow, editor comment Raw JSONC, serta respons 201 Created yang rapi."
+
+platforms:
+  eyebrow: "Distribusi Multi-Target"
+  heading: "Utamakan Native App, dengan Pendamping Ringan di Browser"
+  intro: "Dibangun sebagai monorepo TypeScript yang berbagi @airrest/common. Gunakan aplikasi Desktop atau Android native untuk kontrol transport penuh dan uji beban tinggi, atau ekstensi Chrome untuk pengujian cepat langsung dari browser."
+  items:
+    - tag: "Utama · Desktop Native"
+      featured: true
+      title: "macOS, Windows & Linux (Tauri v2)"
+      download_mode: "desktop"
+      download_label: "Unduh Desktop (Releases)"
+      summary: "Core Rust native berfitur lengkap dengan connection pooling HTTP, brankas kredensial OS, kontrol transport lokal, dan auto-updater bertanda tangan."
+      specs:
+        - "Load engine Tokio + reqwest hingga 10.000 Virtual Users"
+        - "Sertifikat klien mTLS PEM per-domain, proxy HTTP/HTTPS kustom & NTLMv2"
+        - "Opsi Ignore SSL errors untuk sertifikat lokal + worker pool QuickJS WASM"
+      cta_label: "Panduan Build & Rilis"
+      cta_url: "https://github.com/adiputera/AirREST/blob/main/BUILD.md"
+    - tag: "Klien Mobile"
+      title: "Aplikasi Android"
+      download_mode: "android"
+      download_label: "Unduh Android APK"
+      summary: "Uji endpoint staging dan kelola koleksi dari perangkat Android melalui build native ARM64 dengan enkripsi kredensial berbasis keystore."
+      specs:
+        - "Enkripsi AES-GCM yang dilindungi Android Keystore"
+        - "Runtime skrip QuickJS WASM terisolasi dan Cookie Jar lokal"
+        - "Dukungan Performance Runner hingga 15 VUs (Preview)"
+      cta_label: "Dokumentasi Build Android"
+      cta_url: "https://github.com/adiputera/AirREST/blob/main/BUILD.md"
+    - tag: "Portal Tim & Backend"
+      title: "AirREST Hub + Go 1.26 Sync Engine"
+      summary: "Jalankan kolaborasi tim di infrastruktur PostgreSQL Anda sendiri lewat Docker, Vercel, atau backend apa pun yang mengikuti kontrak OpenAPI 3.1.0."
+      specs:
+        - "Matriks RBAC: superadmin, access_manager, auditor, admin, user"
+        - "Kontrol visibilitas min_role per Collection/Environment + versioning OCC"
+        - "Access JWT 1 jam + rolling refresh token 7 hari"
+      cta_label: "Kontrak API (OpenAPI 3.1)"
+      cta_url: "https://github.com/adiputera/AirREST/blob/main/backend/API_CONTRACT.md"
+    - tag: "Sekunder · Pendamping Browser"
+      is_secondary: true
+      title: "Ekstensi Google Chrome (Manifest V3)"
+      summary: "Klien browser praktis untuk debugging REST cepat tanpa proxy CORS, tersedia dalam edisi Full dan 100% Offline."
+      specs:
+        - "Kirim HTTP/HTTPS langsung lewat host permission Chrome + manajer chrome.cookies"
+        - "Batasan: Load Runner dibatasi maks 30 VUs (batas soket HTTP/1.1 browser)"
+        - "Batasan: Tanpa UI mTLS kustom, pengaturan proxy, opsi Ignore SSL, maupun NTLMv2"
+      cta_label: "Chrome Web Store"
+      cta_url: "https://chromewebstore.google.com/detail/airrest-rest-client/kpajbolnoepgalhoinilfdfpcmgbdlld"
+  comparison:
+    title: "Perbandingan Desktop vs Android vs Ekstensi Chrome"
+    subtitle: "Gunakan aplikasi Desktop native untuk kontrol transport penuh dan uji beban tinggi, atau Ekstensi Chrome untuk pengecekan cepat di browser."
+    columns: ["Kapabilitas", "Desktop (Tauri v2)", "Android (Preview)", "Ekstensi Chrome (MV3)"]
+    rows:
+      - feature: "Runner Performance & Stress"
+        desktop: "Hingga 10.000 VUs (Tokio + reqwest)"
+        android: "Hingga 15 VUs (Preview)"
+        extension: "Hingga 30 VUs (batas soket browser)"
+      - feature: "Sertifikat Klien mTLS"
+        desktop: "File PEM per-domain"
+        android: "Tidak tersedia"
+        extension: "Dikelola Chrome / OS"
+      - feature: "Proxy HTTP/HTTPS Kustom"
+        desktop: "Konfigurasi per-app + NO_PROXY + Keyring"
+        android: "Tidak tersedia"
+        extension: "Dikelola Chrome / OS"
+      - feature: "Autentikasi NTLMv2"
+        desktop: "Handshake socket penuh"
+        android: "Fallback JS hybrid"
+        extension: "Round-trip konfigurasi saja"
+      - feature: "Sertifikat SSL Self-Signed"
+        desktop: "Toggle Ignore SSL errors"
+        android: "Toggle Ignore SSL errors"
+        extension: "Trust manual lewat tab browser"
+      - feature: "Sandbox Skrip"
+        desktop: "Pool QuickJS WASM (heap 64 MiB)"
+        android: "QuickJS WASM (heap 64 MiB)"
+        extension: "Iframe sandbox.html MV3"
+      - feature: "Penyimpanan Kredensial"
+        desktop: "OS Keychain / Cred Manager / Secret Service"
+        android: "Android Keystore AES-GCM"
+        extension: "Storage browser + chrome.cookies"
+      - feature: "Pembaruan"
+        desktop: "Auto-updater GitHub bertanda tangan"
+        android: "Notifikasi rilis dalam app (APK)"
+        extension: "Update otomatis Chrome Web Store"
+
+features:
+  eyebrow: "Keunggulan Utama"
+  heading: "Dirancang untuk Alur Kerja API Nyata, Bukan Sekadar Request Tunggal"
+  intro: "AirREST melampaui form request-response biasa dengan alur berantai (Chained Run), editor visual JSONC dua arah, dan uji beban native langsung di dalam studio."
+  spotlight:
+    badge: "Fitur Unggulan · Chained Run"
+    title: "Alur Kerja Multi-Langkah dengan Ekstraktor, Kondisi & Polling Asinkron"
+    summary: "Rangkai request lintas koleksi dan folder (termasuk mengulang endpoint yang sama dengan override sementara) tanpa menulis skrip lem. Ambil nilai respons cukup 1 klik, buat percabangan kondisi, lakukan polling endpoint asinkron hingga siap, atau jalankan ulang sebagian langkah dari snapshot sesi."
+    flow:
+      - step: "Langkah 01"
+        name: "Ekstraktor JSONPath & Header 1-Klik"
+        detail: "Pilih JSONPath, Response Header, HTTP Status, atau Regex langsung dari respons aktif tanpa skrip manual."
+      - step: "Langkah 02"
+        name: "Eksekusi Bersyarat Run If / Skip If"
+        detail: "Builder kondisi multi-aturan dengan opsi Skip & continue atau Early Exit bersih berdasarkan variabel chain."
+      - step: "Langkah 03"
+        name: "Retry & Poll Until Ready"
+        detail: "Polling backoff tetap atau eksponensial dengan penjaga Stop & Fail Early If, batas Max Wait, dan riwayat percobaan."
+      - step: "Langkah 04"
+        name: "Partial Run & Berkas Workflow"
+        detail: "Jalankan Run up to here atau Run from here memakai snapshot variabel sesi, serta ekspor .airrest-chain.json atau .airrest-report.json."
+  cards:
+    - size: "featured"
+      category: "Studio Workspace"
+      title: "Request Builder Multi-Tab & Visual Payload Tree"
+      description: "Kelola banyak tab request sekaligus dengan navigasi overflow, Undo/Redo hingga 50 snapshot per tab, dan split-pane yang tersimpan otomatis."
+      bullets:
+        - "Sinkronisasi dua arah antara URL bar, query string, dan variabel :path"
+        - "Editor CodeMirror 6 dengan code folding, indentasi Tab, dan pembersihan komentar JSONC saat Send"
+        - "Visual Payload Builder (JSON & XML) dengan mode Builder / Preview / Raw"
+        - "Tempel perintah cURL dengan Ctrl+V / Cmd+V dari area mana pun di jendela"
+        - "Saved Examples kompatibel Postman (item.response[]) dan tab Overview Markdown aman XSS"
+      extras:
+        formats_label: "Format Request Body yang Didukung"
+        formats:
+          - "JSON / JSONC"
+          - "Visual Tree"
+          - "GraphQL"
+          - "XML"
+          - "Form-Data"
+          - "URL-Encoded"
+          - "Binary"
+        inspector_title: "Response Inspector & Batas Memori"
+        inspector_badge: "128 MiB LRU"
+        inspector_items:
+          - label: "Tampilan Format"
+            value: "Pretty / Raw JSON, XML, CSV, pratinjau gambar (PNG, SVG, WebP, AVIF), dan file Binary"
+          - label: "Unduhan Akurat"
+            value: "Menyimpan byte mentah dengan nama file RFC 6266/5987 serta dekompresi gzip/brotli"
+          - label: "Batas Keamanan"
+            value: "Pembatalan AbortController, tenggat 300 detik, dan batas stream body 10 MiB"
+        shortcuts_label: "Pintasan Keyboard Studio"
+        shortcuts:
+          - keys: "Ctrl / Cmd + Enter"
+            action: "Kirim request"
+          - keys: "Ctrl / Cmd + S"
+            action: "Simpan ke koleksi"
+          - keys: "Ctrl / Cmd + Z / Y"
+            action: "Undo / redo 50 langkah"
+          - keys: "Ctrl / Cmd + V"
+            action: "Tempel cURL instan"
+          - keys: "Ctrl / Cmd + /"
+            action: "Toggle komentar JSONC"
+          - keys: "Alt + W"
+            action: "Tutup tab aman"
+    - size: "standard"
+      category: "Otomasi & Beban"
+      title: "Runner Functional, Chained & Stress Test"
+      description: "Jalankan koleksi secara berurutan, rangkai alur kerja multi-langkah dengan ekstraktor JSONPath/Regex dan polling, atau uji beban hingga 10.000 VUs di Desktop."
+      bullets:
+        - "Data File CSV/JSON (mode Sequential, Random, Per-VU Partition)"
+        - "Penjadwal Stress Test bertahap dengan deteksi breaking point dan saturasi"
+        - "Ekspor teranotasi .airrest-report.json + HTML, JSON, CSV, JUnit XML & Markdown"
+    - size: "standard"
+      category: "Otorisasi"
+      title: "13+ Skema Auth & Pre-Flight Health Check"
+      description: "Atur kredensial sekali di tingkat Collection atau Folder dengan pewarisan hingga ke Request, lengkap dengan pratinjau Header/Param read-only."
+      bullets:
+        - "OAuth 2.0 + OIDC Discovery, JWT Bearer (13 alg), AWS SigV4, OAuth 1.0, Digest, Hawk, EdgeGrid, ASAP, NTLM"
+        - "Konfigurasi Auth 1-klik dari respons HTTP 401 WWW-Authenticate"
+        - "Secret Leak Guard inline dan opsi <REDACTED> saat ekspor cURL, .http, atau JSON"
+    - size: "standard"
+      category: "Interoperabilitas"
+      title: "Kompatibilitas Penuh Postman v2.1 & .http"
+      description: "Impor dan ekspor koleksi tanpa kehilangan struktur auth folder, skrip, variabel, maupun saved examples."
+      bullets:
+        - "Checklist impor multi-file dengan inspeksi perbedaan dan opsi Copy atau Replace"
+        - "Dukungan penuh .http / .rest (VS Code & JetBrains) dan http-client.env.json"
+        - "Pemisahan ketat Initial Value vs Current Value lokal agar rahasia sesi tidak bocor"
+    - size: "standard"
+      category: "Scripting"
+      title: "Engine Sandbox pm.* & CryptoJS"
+      description: "Tulis skrip signature pre-request dan asersi Chai post-response di dalam runtime terisolasi dengan batas waktu 2000ms."
+      bullets:
+        - "Presedensi pm.environment, pm.collectionVariables, dan pm.variables"
+        - "Override sementara pm.request.auth & sub-request pm.sendRequest()"
+        - "API Cookie Jar pm.cookies.jar() dan CryptoJS bawaan (AES, HMAC, SHA)"
+    - size: "wide"
+      category: "Workspace & Privasi"
+      title: "IndexedDB Lokal atau Sinkronisasi Tim Self-Hosted"
+      description: "Beralih antara beberapa Workspace Offline, Workspace Cloud Personal, dan Proyek Tim dengan tab, riwayat, dan environment yang terisolasi per ruang lingkup."
+      bullets:
+        - "Tanpa telemetri atau database terpusat milik pihak ketiga: kendali penuh ada di server Anda"
+        - "Cache klien 12 jam dengan delta pull latar belakang dan modal resolusi konflik HTTP 409"
+        - "Unggah manual Sync to Cloud untuk laporan Performance, Functional, dan Chained yang sudah disanitasi"
+
+deep_dive:
+  eyebrow: "Arsitektur Teknis"
+  heading: "Cara Kerja di Balik Layar"
+  intro: "Tinjau bagaimana AirREST mengisolasi eksekusi skrip, menerapkan RBAC tim, dan dikompilasi dari source."
+  tabs:
+    - id: "lifecycle"
+      label: "Siklus Eksekusi"
+    - id: "rbac"
+      label: "RBAC & Sync"
+    - id: "quickstart"
+      label: "Self-Host & Build"
+    - id: "stack"
+      label: "Tech Stack"
+  lifecycle:
+    title: "Pipeline Request & Skrip 5 Tahap"
+    steps:
+      - step: "01"
+        name: "Pre-Flight & Pewarisan Auth"
+        detail: "Meresolusi auth Request -> Folder -> Collection, memeriksa kedaluwarsa token OAuth 2.0 (30 detik), dan menandai {{variabel}} yang belum terdefinisi."
+      - step: "02"
+        name: "Sandbox Pre-Request (2000ms)"
+        detail: "Menjalankan JS di iframe MV3 atau QuickJS WASM (heap 64 MiB). Membatalkan request secara otomatis jika terjadi error atau timeout."
+      - step: "03"
+        name: "Interpolasi Variabel & Pembersihan JSONC"
+        detail: "Mengevaluasi Collection < Environment < Data < Local, menghapus komentar // dan /* */, serta melampirkan header Cookie Jar."
+      - step: "04"
+        name: "Pengiriman Transport Langsung"
+        detail: "Mengirim HTTP/HTTPS lewat host permission Chrome atau Rust reqwest native (dengan mTLS, proxy, batas 300 detik / 10 MiB)."
+      - step: "05"
+        name: "Tes Post-Response & Cache 128 MiB"
+        detail: "Menjalankan asersi pm.test(), memperbarui variabel sesi, menangkap Set-Cookie, dan menyimpan byte mentah untuk unduhan akurat."
+  rbac:
+    title: "Keamanan Self-Hosted & Hierarki Peran"
+    columns: ["Peran / Lapisan", "Cakupan", "Kapabilitas"]
+    rows:
+      - role: "superadmin"
+        scope: "Sistem"
+        caps: "Manajemen sistem penuh, provisi akun, kontrol fitur global, dan log audit"
+      - role: "access_manager"
+        scope: "UAM Sistem"
+        caps: "Mengelola pengguna non-root/non-auditor, tim, dan proyek tanpa akses bypass data workspace"
+      - role: "auditor"
+        scope: "Kepatuhan"
+        caps: "Akses baca-saja ke log audit keamanan, kontrol fitur global, dan direktori user/tim/proyek"
+      - role: "admin / maintainer"
+        scope: "Proyek Tim"
+        caps: "Mengelola anggota proyek, mengatur min_role koleksi/environment, mengunggah atau menghapus laporan cloud"
+      - role: "contributor / reader"
+        scope: "Proyek Tim"
+        caps: "Membuat/mengubah item & sinkronisasi laporan (contributor) atau melihat & menjalankan koleksi (reader)"
+  quickstart:
+    title: "Kompilasi dari Source atau Jalankan Backend Sync"
+    blocks:
+      - label: "Ekstensi Chrome (Full & Offline)"
+        code: |
+          git clone https://github.com/adiputera/AirREST.git
+          cd AirREST && npm install
+          npm run build           # Edisi Full -> apps/extension/dist/
+          npm run build:offline   # Edisi 100% Offline -> apps/extension/dist-offline/
+      - label: "Desktop & Android (Tauri v2)"
+        code: |
+          npm run dev:desktop     # Jalankan Desktop studio secara lokal
+          npm run build:desktop   # Kompilasi .dmg / .deb / .AppImage / .msi / .exe
+          npm run build:android   # Kompilasi APK rilis ARM64
+      - label: "Backend Self-Hosted (Go + PostgreSQL) & Hub"
+        code: |
+          cd backend && cp .env.example .env
+          docker compose up -d postgres
+          go run cmd/server/main.go   # Menjalankan API di :8080 beserta migrasi otomatis
+          # Portal Hub opsional: npm run dev:hub (atau docker build -f apps/hub/Dockerfile)
+  stack:
+    title: "Daftar Teknologi Terverifikasi"
+    items:
+      - layer: "Frontend Studio"
+        tech: "React 19, TypeScript, Vite 8, Tailwind CSS v4, Zustand, CodeMirror 6"
+      - layer: "Runtime Ekstensi"
+        tech: "Chrome Manifest V3, IndexedDB (unlimitedStorage), iframe sandbox.html, webRequest, chrome.cookies"
+      - layer: "Desktop & Mobile Native"
+        tech: "Tauri v2 (Rust), Tokio, reqwest, OS Keyring / Android Keystore, quickjs-emscripten (WASM)"
+      - layer: "Backend & Hub"
+        tech: "Go 1.26, Chi Router, PostgreSQL (pgx), HS256 JWT + Rolling Refresh Token, OpenAPI 3.1.0"
+      - layer: "Kualitas & Pengujian"
+        tech: "51 skrip uji otomatis mencakup 62 test suite, ESLint, pemeriksaan ketat TypeScript, Go test"
+
+privacy:
+  eyebrow: "Kepemilikan Data"
+  heading: "Tanpa Server Pusat, Tanpa Telemetri, Lisensi MIT"
+  body: "AirREST berjalan langsung di perangkat Anda. Permintaan dikirim langsung dari browser atau aplikasi desktop ke API target, dan koleksi tersimpan di IndexedDB lokal kecuali Anda menghubungkan server Go + PostgreSQL yang Anda kelola sendiri."
+  cta_repo: "Tinjau Source di GitHub"
+  cta_changelog: "Baca Changelog (v1.19.0)"
+  cta_changelog_template: "Baca Changelog ({tag})"
+
+faq:
+  eyebrow: "FAQ"
+  heading: "Pertanyaan yang Sering Diajukan"
+  intro: "Jawaban singkat mengenai penggunaan offline, batasan ekstensi vs desktop, dan opsi self-hosting."
+  items:
+    - question: "Apakah harus membuat akun atau memakai server cloud untuk menggunakan AirREST?"
+      answer: "Tidak. AirREST berjalan 100% offline menggunakan penyimpanan IndexedDB lokal tanpa perlu login. Sinkronisasi cloud bersifat opsional bagi tim yang ingin menjalankan server Go dan PostgreSQL sendiri."
+    - question: "Mengapa aplikasi Desktop mendukung 10.000 VU sedangkan Ekstensi Chrome dibatasi 30 VU?"
+      answer: "Aplikasi Desktop menjalankan connection pool HTTP native berbasis Rust Tokio dan reqwest tanpa batasan soket browser. Ekstensi Chrome terikat pada batas koneksi HTTP/1.1 per-host dan batasan memori ekstensi browser."
+    - question: "Apakah koleksi Postman atau file .http VS Code bisa langsung diimpor?"
+      answer: "Ya. AirREST mendukung impor dan ekspor Postman Collection v2.1.0 dan Environment JSON lengkap dengan diff inspector, file .http / .rest (VS Code & JetBrains), http-client.env.json, serta tempel cURL instan dengan Ctrl+V."
+    - question: "Apa bedanya Chained Run dengan collection runner biasa?"
+      answer: "Chained Run memungkinkan penyusunan alur kerja lintas koleksi dan folder dengan ekstraktor JSONPath, header, status, dan regex tanpa kode, percabangan kondisi Run If / Skip If, retry dan polling asinkron Poll Until, serta partial run (Run up to here / Run from here) memakai snapshot variabel sesi."
+    - question: "Apakah backend sinkronisasi harus memakai Go?"
+      answer: "Tidak. Protokol sinkronisasi AirREST didokumentasikan lewat kontrak OpenAPI 3.1.0 (backend/openapi.yaml dan API_CONTRACT.md), sehingga Anda bisa memakai layanan Go + PostgreSQL bawaan atau mengimplementasikannya ulang di Java, TypeScript, Python, maupun Rust."
+    - question: "Apakah skrip pre-request dan post-response dari koleksi impor dijalankan secara aman?"
+      answer: "Ya. Aplikasi Desktop dan Android menjalankan skrip di dalam runtime QuickJS WebAssembly baru dengan batas heap 64 MiB dan stack 512 KiB, sedangkan Ekstensi Chrome memakai iframe sandbox.html Manifest V3 tanpa akses langsung ke DOM atau API chrome.*. Semua skrip dibatasi timeout 2000ms, dan pm.sendRequest() dibatasi hanya ke http/https maksimal 5 sub-request per skrip."
+    - question: "Bagaimana AirREST mencegah kebocoran token atau password saat ekspor dan sync?"
+      answer: "Variabel memisahkan Initial Value yang dibagikan dengan Current Value lokal sehingga rahasia sesi maupun token OAuth 2.0 lokal tidak ikut terekspor atau terunggah ke cloud. Impor .private.env.json langsung masuk ke Current Value, Secret Leak Guard memberi peringatan untuk kredensial hardcoded, dan toggle Redact mengganti kredensial menjadi <REDACTED> pada cURL, .http, serta ekspor JSON."
+    - question: "Apakah AirREST mendukung proxy perusahaan, sertifikat mTLS, dan HTTPS self-signed?"
+      answer: "Ya di AirREST Desktop, yang menyediakan sertifikat klien mTLS PEM per-domain, pengaturan proxy HTTP/HTTPS kustom dengan bypass NO_PROXY dan penyimpanan sandi OS Keyring, NTLMv2 tingkat socket, serta toggle Ignore SSL errors. Pada Ekstensi Chrome, proxy dan TLS mengikuti pengaturan Chrome dan OS dengan bantuan tautan cepat untuk mempercayai URL self-signed di tab browser."
+    - question: "Format laporan dan ekspor CI/CD apa saja yang tersedia?"
+      answer: "Runner Functional, Chained, dan Performance mendukung ekspor HTML Interaktif Standalone (dengan styling cetak PDF), JSON, CSV Summary dan Time-Series 1 detik, JUnit XML untuk pipeline CI/CD, ringkasan Markdown, serta bundel .airrest-report.json yang otomatis menyamarkan kredensial URL sebelum dibagikan."
+    - question: "Bagaimana penanganan izin akses tim dan konflik edit bersamaan di Cloud Mode?"
+      answer: "AirREST Hub menerapkan peran sistem (superadmin, access_manager, auditor, admin, user), RBAC proyek (Admin, Maintainer, Contributor, Reader), serta visibilitas min_role per koleksi dan environment. Edit bersamaan dilindungi Optimistic Concurrency Control (OCC) dengan modal perbandingan HTTP 409 berdampingan."
+    - question: "Apa perbedaan Ekstensi Chrome edisi Full dan Offline?"
+      answer: "Edisi Full mendukung workspace lokal offline sekaligus sinkronisasi cloud self-hosted opsional, sedangkan edisi Offline menghapus seluruh fitur jaringan cloud untuk lingkungan yang sepenuhnya lokal dan dapat dibangun dari source melalui perintah npm run build:offline."
+
+cta_bottom:
+  heading: "Siap menguji API dengan kontrol penuh di perangkat Anda?"
+  subtext: "Unduh aplikasi native Desktop atau Android dari GitHub Releases untuk kontrol transport penuh, atau coba ekstensi Chrome versi ringan."
+  primary: "Ekstensi Chrome"
+  download: "Unduh Aplikasi (Releases)"
+  secondary: "Buka Repositori GitHub"
+  back_portfolio: "Dikembangkan oleh Yusuf Adiputera · Kembali ke Portofolio"

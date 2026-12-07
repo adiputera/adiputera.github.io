@@ -101,6 +101,37 @@ layout: null
         <priority>0.8</priority>
     </url>
 
+    <!-- AirREST landing pages -->
+    <url>
+        <loc>{{ site.url }}/air-rest</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/air-rest" />
+        <xhtml:link rel="alternate" hreflang="id" href="{{ site.url }}/air-rest-id" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/air-rest" />
+        <lastmod>{{ lm.airrest_en }}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <image:image>
+            <image:loc>{{ site.url }}/images/airrest/logo.png</image:loc>
+            <image:title>AirREST – Cross-Platform API Testing Studio</image:title>
+            <image:caption>AirREST logo for Chrome Extension, Desktop, and Android API testing studio</image:caption>
+        </image:image>
+    </url>
+
+    <url>
+        <loc>{{ site.url }}/air-rest-id</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/air-rest" />
+        <xhtml:link rel="alternate" hreflang="id" href="{{ site.url }}/air-rest-id" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/air-rest" />
+        <lastmod>{{ lm.airrest_id }}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <image:image>
+            <image:loc>{{ site.url }}/images/airrest/logo.png</image:loc>
+            <image:title>AirREST – API Testing Studio Lintas Platform</image:title>
+            <image:caption>Logo AirREST untuk ekstensi Chrome, aplikasi Desktop, dan Android</image:caption>
+        </image:image>
+    </url>
+
     <!-- Articles index (page 1 + any paginated pages from jekyll-paginate-v2) -->
     {%- assign per_page = site.pagination.per_page | default: 6 -%}
     {%- assign article_count = site.articles | size -%}

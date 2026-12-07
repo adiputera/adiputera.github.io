@@ -10,6 +10,8 @@ permalink: /sitemap.txt
 {{ site.url }}/skills-id
 {{ site.url }}/full
 {{ site.url }}/full-id
+{{ site.url }}/air-rest
+{{ site.url }}/air-rest-id
 {%- assign per_page = site.pagination.per_page | default: 6 -%}
 {%- assign article_count = site.articles | size -%}
 {%- assign total_pages = article_count | divided_by: per_page -%}

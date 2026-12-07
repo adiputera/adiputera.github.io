@@ -1,8 +1,8 @@
-const CACHE_NAME = "static-202610230127";
+const CACHE_NAME = "static-202612071613";
 const PRECACHE_URLS = [
     "./images/astra.svg",
-    "./src/master.min.css?v=202610230127",
-    "./src/index.min.js?v=202610230127"
+    "./src/master.min.css?v=202612071613",
+    "./src/index.min.js?v=202612071613"
 ];
 
 self.addEventListener("install", e => {

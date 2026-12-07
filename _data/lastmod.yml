@@ -11,6 +11,8 @@ faq_en: 2026-09-05
 faq_id: 2026-09-05
 articles: 2026-10-23
 case_studies: 2026-10-23
+airrest_en: 2026-12-07
+airrest_id: 2026-12-07
 
 # Date published (first publish date, should not change)
 published:
@@ -18,3 +20,4 @@ published:
   full: 2025-07-07
   skills: 2026-02-27
   faq: 2025-10-05
+  airrest: 2026-12-07

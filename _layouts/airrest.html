@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+    {%- assign t_key = "airrest_" | append: page.lang -%}
+    {%- assign t = site.data[t_key] | default: site.data.airrest_en -%}
+    {%- assign lm = site.data.lastmod -%}
+    {%- assign clean_url = page.url | replace: 'index.html', '' -%}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>{{ page.title | escape }}</title>
+    <meta name="title" content="{{ page.title | escape }}" />
+    <meta name="description" content="{{ page.description | escape }}" />
+    <meta name="keywords" content="{{ page.keywords | escape }}" />
+    <meta name="author" content="{{ site.data.meta.meta.author | escape }}" />
+    <meta name="robots" content="{{ site.data.meta.meta.robots | escape }}" />
+
+    <!-- Prevent theme flash before first paint -->
+    <script>
+    (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+
+    <!-- Stylesheets -->
+    <link rel="preload" as="style" href="{{ site.baseurl }}/src/airrest.min.css?v={{ site.asset_version }}" />
+    <link rel="stylesheet" href="{{ site.baseurl }}/src/airrest.min.css?v={{ site.asset_version }}" />
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.data.meta.google_analytics_id }}"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ site.data.meta.google_analytics_id }}');
+    </script>
+
+    <!-- Icons & PWA -->
+    <link rel="icon" href="{{ site.baseurl }}/images/airrest/icon-128.png" type="image/png" />
+    <link rel="apple-touch-icon" href="{{ site.baseurl }}/images/airrest/icon-128.png" />
+    <link rel="manifest" href="{{ site.baseurl }}/manifest.json" />
+    <meta name="theme-color" content="#0b1120" />
+
+    <!-- Canonical & Hreflang -->
+    <link rel="canonical" href="{{ site.url }}{{ clean_url }}" />
+    {%- if page.lang == 'id' -%}
+    <link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.permalink_en | default: '/air-rest' }}" />
+    <link rel="alternate" hreflang="id" href="{{ site.url }}{{ page.permalink | default: '/air-rest-id' }}" />
+    <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.permalink_en | default: '/air-rest' }}" />
+    {%- else -%}
+    <link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.permalink | default: '/air-rest' }}" />
+    <link rel="alternate" hreflang="id" href="{{ site.url }}{{ page.permalink_id | default: '/air-rest-id' }}" />
+    <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.permalink | default: '/air-rest' }}" />
+    {%- endif -%}
+
+    <!-- Open Graph -->
+    {%- assign og_img = site.url | append: site.baseurl | append: '/images/airrest/logo.png' -%}
+    <meta property="og:title" content="{{ page.og_title | default: page.title | escape }}" />
+    <meta property="og:description" content="{{ page.og_description | default: page.description | escape }}" />
+    <meta property="og:image" content="{{ og_img }}" />
+    <meta property="og:image:width" content="400" />
+    <meta property="og:image:height" content="223" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="AirREST Logo" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ site.url }}{{ clean_url }}" />
+    <meta property="og:locale" content="{% if page.lang == 'id' %}id_ID{% else %}en_US{% endif %}" />
+    <meta property="og:site_name" content="AirREST" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ page.og_title | default: page.title | escape }}" />
+    <meta name="twitter:description" content="{{ page.og_description | default: page.description | escape }}" />
+    <meta name="twitter:image" content="{{ og_img }}" />
+    <meta name="twitter:image:alt" content="AirREST Logo" />
+
+    <!-- Structured Data: Person, SoftwareApplication, Breadcrumb, FAQPage -->
+    {%- include schema-person.html -%}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "AirREST",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Chrome, macOS, Windows, Linux, Android",
+        "softwareVersion": "{{ t.meta.version | remove: 'v' }}",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "{{ site.url }}{{ clean_url }}",
+        "downloadUrl": "{{ t.meta.releases_url }}",
+        "codeRepository": "{{ t.meta.github_url }}",
+        "description": {{ page.description | jsonify }},
+        "datePublished": "{{ lm.published.airrest }}",
+        "dateModified": "{% if page.lang == 'id' %}{{ lm.airrest_id }}{% else %}{{ lm.airrest_en }}{% endif %}",
+        "author": {
+            "@type": "Person",
+            "@id": "{{ site.url }}/#person",
+            "name": {{ site.author | jsonify }}
+        },
+        "publisher": {
+            "@type": "Person",
+            "@id": "{{ site.url }}/#person",
+            "name": {{ site.author | jsonify }}
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+    {%- if t.faq and t.faq.items -%}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "name": {{ page.title | jsonify }},
+        "description": {{ page.description | jsonify }},
+        "author": {
+            "@type": "Person",
+            "@id": "{{ site.url }}/#person",
+            "name": {{ site.author | jsonify }}
+        },
+        "inLanguage": "{{ page.lang | default: 'en' }}",
+        "datePublished": "{{ lm.published.airrest }}",
+        "dateModified": "{% if page.lang == 'id' %}{{ lm.airrest_id }}{% else %}{{ lm.airrest_en }}{% endif %}",
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".ar-faq-answer"]
+        },
+        "mainEntity": [
+            {% for item in t.faq.items %}{% unless forloop.first %},{% endunless %}
+            {
+                "@type": "Question",
+                "name": {{ item.question | jsonify }},
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": {{ item.answer | strip_html | strip_newlines | strip | jsonify }}
+                }
+            }{% endfor %}
+        ]
+    }
+    </script>
+    {%- endif -%}
+    {%- include schema-breadcrumb.html -%}
+</head>
+<body>
+    <a href="#main-content" class="skip-link">{{ t.nav.skip_to_content }}</a>
+
+    <header class="ar-header">
+        <div class="ar-container ar-nav-inner">
+            <div class="ar-brand-group">
+                <a href="{% if page.lang == 'id' %}/air-rest-id{% else %}/air-rest{% endif %}" class="ar-brand" aria-label="AirREST Home">
+                    <img src="{{ site.baseurl }}/images/airrest/icon-128.png" alt="" width="32" height="32" class="ar-brand-icon" />
+                    <span class="ar-brand-name">{{ t.meta.brand }}</span>
+                </a>
+                <span class="ar-version-pill" data-ar-version>{{ t.meta.version }}</span>
+            </div>
+
+            <nav class="ar-nav" aria-label="Primary">
+                <ul class="ar-nav-list">
+                    {% for item in t.nav.items %}
+                    <li><a href="{{ item.href }}" class="ar-nav-link">{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+
+            <div class="ar-nav-actions">
+                <a href="{{ t.nav.portfolio_url }}" class="ar-portfolio-link">{{ t.nav.portfolio_label }}</a>
+
+                <div class="ar-lang-switch" role="group" aria-label="Language">
+                    {% if page.lang == 'id' %}
+                    <a href="{{ page.permalink_en | default: '/air-rest' }}" class="ar-lang-btn" hreflang="en">EN</a>
+                    <span class="ar-lang-btn is-active" aria-current="page">ID</span>
+                    {% else %}
+                    <span class="ar-lang-btn is-active" aria-current="page">EN</span>
+                    <a href="{{ page.permalink_id | default: '/air-rest-id' }}" class="ar-lang-btn" hreflang="id">ID</a>
+                    {% endif %}
+                </div>
+
+                <button type="button"
+                    id="ar-theme-toggle"
+                    class="ar-icon-btn"
+                    aria-label="{{ t.nav.theme_toggle_aria }}"
+                    data-label-dark="{{ t.nav.theme_toggle_dark }}"
+                    data-label-light="{{ t.nav.theme_toggle_light }}">
+                    <svg class="ar-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="ar-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--primary ar-btn--sm ar-nav-cta" data-ar-download="nav">
+                    {{ t.nav.cta_install }}
+                </a>
+
+                <button type="button"
+                    id="ar-menu-toggle"
+                    class="ar-icon-btn ar-menu-toggle"
+                    aria-label="{{ t.nav.menu_toggle_label }}"
+                    aria-expanded="false"
+                    aria-controls="ar-mobile-drawer">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="ar-mobile-drawer" class="ar-mobile-drawer" hidden>
+            <nav aria-label="Mobile">
+                <ul class="ar-mobile-list">
+                    {% for item in t.nav.items %}
+                    <li><a href="{{ item.href }}" class="ar-mobile-link">{{ item.label }}</a></li>
+                    {% endfor %}
+                    <li><a href="{{ t.nav.portfolio_url }}" class="ar-mobile-link">{{ t.nav.portfolio_label }}</a></li>
+                </ul>
+            </nav>
+            <div class="ar-mobile-footer">
+                <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--primary ar-btn--full" data-ar-download="nav">
+                    {{ t.nav.cta_install }}
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <!-- Hero Section -->
+        <section class="ar-hero">
+            <div class="ar-hero-bg" aria-hidden="true">
+                <div class="ar-hero-grid"></div>
+                <div class="ar-hero-glow"></div>
+            </div>
+
+            <div class="ar-container ar-hero-layout">
+                <div class="ar-hero-copy">
+                    <div class="ar-hero-badge">
+                        <span class="ar-badge-dot" aria-hidden="true"></span>
+                        <strong data-ar-version-template="{{ t.hero.badge_version_template }}">{{ t.hero.badge_version }}</strong>
+                        <span class="ar-badge-sep" aria-hidden="true">·</span>
+                        <span>{{ t.hero.badge_detail }}</span>
+                    </div>
+
+                    <h1 class="ar-hero-title">{{ t.hero.headline }}</h1>
+                    <p class="ar-hero-subtitle">{{ t.hero.subheadline }}</p>
+
+                    <div class="ar-hero-actions">
+                        <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--primary" data-ar-download="auto">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span data-ar-download-label>{{ t.hero.download_cta }}</span>
+                        </a>
+                        <div class="ar-os-group" data-ar-macos-quick hidden>
+                            {% for mf in t.hero.download.macos_formats %}
+                            <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--primary" data-ar-asset="{{ mf.key }}">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>{{ mf.label }}</span>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        <div class="ar-os-group" data-ar-linux-quick hidden>
+                            {% for lf in t.hero.download.linux_formats %}
+                            <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--primary" data-ar-asset="{{ lf.key }}">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>{{ lf.label }}</span>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        <a href="{{ t.meta.chrome_store_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--secondary">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <line x1="21.17" y1="8" x2="12" y2="8"></line>
+                                <line x1="3.95" y1="6.06" x2="8.54" y2="14"></line>
+                                <line x1="10.88" y1="21.94" x2="15.46" y2="14"></line>
+                            </svg>
+                            <span>{{ t.hero.primary_cta }}</span>
+                        </a>
+                        <a href="{{ t.meta.github_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--ghost">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                            <span>{{ t.hero.secondary_cta }}</span>
+                        </a>
+                    </div>
+
+                    <p class="ar-extension-note">{{ t.hero.extension_note }}</p>
+
+                    <details class="ar-release-picker">
+                        <summary class="ar-release-summary">
+                            <span>{{ t.hero.download.picker_summary }}</span>
+                            <span class="ar-release-tag" data-ar-release-tag></span>
+                        </summary>
+                        <div class="ar-release-menu">
+                            <ul class="ar-release-list">
+                                {% for asset in t.hero.download.assets %}
+                                <li>
+                                    <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-release-item" data-ar-asset="{{ asset.key }}">
+                                        <span>{{ asset.label }}</span>
+                                        <span class="ar-release-meta">
+                                            <span class="ar-release-size" data-ar-asset-size></span>
+                                            <span aria-hidden="true">&darr;</span>
+                                        </span>
+                                    </a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                            <a href="{{ t.meta.releases_url }}" target="_blank" rel="noopener noreferrer" class="ar-release-all" data-ar-release-link>
+                                <span data-ar-version-template="{{ t.hero.download.view_release_template }}">{{ t.hero.download.view_all_releases }}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </details>
+
+                    <ul class="ar-highlights">
+                        {% for item in t.hero.highlights %}
+                        <li class="ar-highlight-item">
+                            <span class="ar-highlight-label">{{ item.label }}</span>
+                            <span class="ar-highlight-detail">{{ item.detail }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Interactive Studio Preview -->
+                <div class="ar-studio-shell" aria-label="{{ t.studio_preview.aria_label }}">
+                    <div class="ar-studio-chrome">
+                        <div class="ar-traffic-lights" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="ar-studio-title">{{ t.studio_preview.window_title }}</div>
+                        <div class="ar-studio-badge" data-ar-version>{{ t.meta.version }}</div>
+                    </div>
+
+                    <div class="ar-tabs" data-tabs="studio">
+                        <div class="ar-tablist" role="tablist" aria-label="{{ t.studio_preview.aria_label }}">
+                            {% for tab in t.studio_preview.tabs %}
+                            <button type="button"
+                                role="tab"
+                                class="ar-tab"
+                                id="studio-tab-{{ tab.id }}"
+                                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                                tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">
+                                {{ tab.label }}
+                            </button>
+                            {% endfor %}
+                        </div>
+
+                        <div class="ar-tabpanels">
+                            <!-- Panel 1: Request Builder -->
+                            <div class="ar-tabpanel" role="tabpanel" aria-labelledby="studio-tab-request" tabindex="0">
+                                <div class="ar-tabpanel-inner">
+                                    <div class="ar-preset-bar" role="group" aria-label="{{ t.studio_preview.request_panel.endpoint_label }}">
+                                        {% for preset in t.studio_preview.request_panel.presets %}
+                                        <button type="button"
+                                            class="ar-preset-btn"
+                                            data-preset-id="{{ preset.id }}"
+                                            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+                                            <span class="ar-method ar-method--{{ preset.method | downcase }}">{{ preset.method }}</span>
+                                            <span class="ar-preset-path">{{ preset.url | split: '/api/v1' | last | prepend: '/api/v1' }}</span>
+                                        </button>
+                                        {% endfor %}
+                                    </div>
+
+                                    {% for preset in t.studio_preview.request_panel.presets %}
+                                    <div class="ar-preset-view" data-preset-panel="{{ preset.id }}" {% unless forloop.first %}hidden{% endunless %}>
+                                        <div class="ar-url-bar">
+                                            <span class="ar-method ar-method--{{ preset.method | downcase }}">{{ preset.method }}</span>
+                                            <code class="ar-url-code">{{ preset.url }}</code>
+                                        </div>
+                                        <div class="ar-resolved-line">
+                                            <span class="ar-resolved-tag">Resolved</span>
+                                            <code>{{ preset.resolved }}</code>
+                                        </div>
+
+                                        <div class="ar-studio-split">
+                                            <div class="ar-pane">
+                                                <div class="ar-pane-head">Request Headers &amp; Body</div>
+                                                <ul class="ar-kv-list">
+                                                    {% for h in preset.headers %}
+                                                    <li>
+                                                        <span class="ar-kv-key">{{ h.key }}</span>
+                                                        <span class="ar-kv-val">{{ h.val }}</span>
+                                                        <span class="ar-kv-badge">{{ h.badge }}</span>
+                                                    </li>
+                                                    {% endfor %}
+                                                </ul>
+                                                <pre class="ar-code-block"><code>{{ preset.body | strip }}</code></pre>
+                                            </div>
+                                            <div class="ar-pane">
+                                                <div class="ar-pane-head ar-pane-head--resp">
+                                                    <span>Response</span>
+                                                    <span class="ar-resp-metrics">
+                                                        <span class="ar-status {% if preset.status contains '409' %}is-warn{% else %}is-ok{% endif %}">{{ preset.status }}</span>
+                                                        <span>{{ preset.latency }}</span>
+                                                        <span>{{ preset.size }}</span>
+                                                    </span>
+                                                </div>
+                                                <pre class="ar-code-block"><code>{{ preset.response | strip }}</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <!-- Panel 2: Chained Run -->
+                            <div class="ar-tabpanel" role="tabpanel" aria-labelledby="studio-tab-chained" hidden="until-found">
+                                <div class="ar-tabpanel-inner">
+                                    <div class="ar-panel-caption">{{ t.studio_preview.chained_panel.title }}</div>
+                                    <ol class="ar-chain-list">
+                                        {% for st in t.studio_preview.chained_panel.steps %}
+                                        <li class="ar-chain-step">
+                                            <div class="ar-chain-row">
+                                                <span class="ar-chain-num">{{ st.num }}</span>
+                                                <span class="ar-method ar-method--{{ st.method | downcase }}">{{ st.method }}</span>
+                                                <code class="ar-chain-path">{{ st.path }}</code>
+                                                <span class="ar-chain-badge">{{ st.badge }}</span>
+                                            </div>
+                                            <div class="ar-chain-rule">{{ st.rule }}</div>
+                                        </li>
+                                        {% endfor %}
+                                    </ol>
+                                    <p class="ar-chain-foot">{{ t.studio_preview.chained_panel.footer_note }}</p>
+                                </div>
+                            </div>
+
+                            <!-- Panel 3: pm.* Sandbox -->
+                            <div class="ar-tabpanel" role="tabpanel" aria-labelledby="studio-tab-scripting" hidden="until-found">
+                                <div class="ar-tabpanel-inner">
+                                    <div class="ar-panel-caption">{{ t.studio_preview.scripting_panel.title }}</div>
+                                    <pre class="ar-code-block ar-code-block--tall"><code>{{ t.studio_preview.scripting_panel.code | strip }}</code></pre>
+                                    <ul class="ar-test-results">
+                                        {% for res in t.studio_preview.scripting_panel.results %}
+                                        <li>
+                                            <span class="ar-test-pill">{{ res.status }}</span>
+                                            <span>{{ res.name }}</span>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Panel 3: Load & Stress Runner -->
+                            <div class="ar-tabpanel" role="tabpanel" aria-labelledby="studio-tab-runner" hidden="until-found">
+                                <div class="ar-tabpanel-inner">
+                                    <div class="ar-panel-caption">{{ t.studio_preview.runner_panel.title }}</div>
+                                    <div class="ar-kpi-grid">
+                                        {% for kpi in t.studio_preview.runner_panel.kpis %}
+                                        <div class="ar-kpi-card">
+                                            <span class="ar-kpi-label">{{ kpi.label }}</span>
+                                            <strong class="ar-kpi-value">{{ kpi.value }}</strong>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="ar-curve-box" aria-hidden="true">
+                                        <svg viewBox="0 0 360 88" class="ar-curve-svg" fill="none">
+                                            <path d="M8 76 L58 76 L58 60 L118 60 L118 44 L178 44 L178 28 L248 28 L248 14 L305 14 L305 68 L352 68" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+                                            <path d="M8 72 C70 70, 140 66, 200 52 C245 40, 275 18, 305 12 C320 28, 338 56, 352 62" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" />
+                                        </svg>
+                                    </div>
+                                    <ul class="ar-step-notes">
+                                        {% for st in t.studio_preview.runner_panel.steps %}
+                                        <li><strong>{{ st.label }}:</strong> {{ st.detail }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Panel 4: Auth & OIDC -->
+                            <div class="ar-tabpanel" role="tabpanel" aria-labelledby="studio-tab-auth" hidden="until-found">
+                                <div class="ar-tabpanel-inner">
+                                    <div class="ar-panel-caption">{{ t.studio_preview.auth_panel.title }}</div>
+                                    <ul class="ar-auth-list">
+                                        {% for s in t.studio_preview.auth_panel.schemes %}
+                                        <li>
+                                            <strong>{{ s.name }}</strong>
+                                            <span>{{ s.detail }}</span>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screenshots Showcase -->
+        {% if t.screenshots %}
+        <section id="screenshots" class="ar-section ar-section--alt">
+            <div class="ar-container">
+                <div class="ar-section-head">
+                    <span class="ar-eyebrow">{{ t.screenshots.eyebrow }}</span>
+                    <h2 class="ar-section-title">{{ t.screenshots.heading }}</h2>
+                    <p class="ar-section-intro">{{ t.screenshots.intro }}</p>
+                </div>
+
+                <div class="ar-shots-grid">
+                    {% for slot in t.screenshots.slots %}
+                    {% assign matched_files = site.static_files | where: "path", slot.image %}
+                    <figure class="ar-shot-card ar-shot-card--{{ slot.layout }}">
+                        <div class="ar-shot-stage ar-shot-stage--{{ slot.layout }}">
+                            <div class="ar-shot-frame ar-shot-frame--{{ slot.layout }}{% if matched_files.size > 0 %} is-filled{% endif %}" style="aspect-ratio: {{ slot.aspect }};">
+                                {% if matched_files.size > 0 %}
+                                <button type="button"
+                                    class="ar-shot-trigger"
+                                    data-lightbox-index="{{ forloop.index0 }}"
+                                    data-lightbox-src="{{ site.baseurl }}{{ slot.image }}"
+                                    data-lightbox-alt="{{ slot.alt | escape }}"
+                                    data-lightbox-title="{{ slot.title | escape }}"
+                                    data-lightbox-caption="{{ slot.guide | escape }}"
+                                    aria-label="{{ t.screenshots.zoom_hint }}: {{ slot.title | escape }}">
+                                    <img src="{{ site.baseurl }}{{ slot.image }}" alt="{{ slot.alt | escape }}" loading="lazy" class="ar-shot-img" />
+                                    <span class="ar-shot-zoom" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="15 3 21 3 21 9"></polyline>
+                                            <polyline points="9 21 3 21 3 15"></polyline>
+                                            <line x1="21" y1="3" x2="14" y2="10"></line>
+                                            <line x1="3" y1="21" x2="10" y2="14"></line>
+                                        </svg>
+                                        <span>{{ t.screenshots.zoom_hint }}</span>
+                                    </span>
+                                </button>
+                                {% else %}
+                                <div class="ar-shot-placeholder">
+                                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                        <polyline points="21 15 16 10 5 21"></polyline>
+                                    </svg>
+                                    <span class="ar-shot-badge">{{ t.screenshots.placeholder_badge }}</span>
+                                    <strong class="ar-shot-dims">{{ slot.dimensions }}</strong>
+                                    <code class="ar-shot-path">{{ t.screenshots.path_label }} {{ slot.image | remove_first: '/' }}</code>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <figcaption class="ar-shot-meta">
+                            <h3>{{ slot.title }}</h3>
+                            <p>{{ slot.guide }}</p>
+                            {% if matched_files.size == 0 %}
+                            <div class="ar-shot-specs">
+                                <span><strong>{{ t.screenshots.size_label }}</strong> {{ slot.dimensions }}</span>
+                                <code>{{ slot.image | remove_first: '/' }}</code>
+                            </div>
+                            {% endif %}
+                        </figcaption>
+                    </figure>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Platforms Section -->
+        <section id="platforms" class="ar-section">
+            <div class="ar-container">
+                <div class="ar-section-head">
+                    <span class="ar-eyebrow">{{ t.platforms.eyebrow }}</span>
+                    <h2 class="ar-section-title">{{ t.platforms.heading }}</h2>
+                    <p class="ar-section-intro">{{ t.platforms.intro }}</p>
+                </div>
+
+                <div class="ar-platform-grid">
+                    {% for item in t.platforms.items %}
+                    <article class="ar-platform-card{% if item.featured %} ar-platform-card--featured{% elsif item.is_secondary %} ar-platform-card--secondary{% endif %}">
+                        <span class="ar-card-tag{% if item.is_secondary %} ar-card-tag--muted{% endif %}">{{ item.tag }}</span>
+                        <h3>{{ item.title }}</h3>
+                        <p class="ar-card-summary">{{ item.summary }}</p>
+                        <ul class="ar-spec-list">
+                            {% for spec in item.specs %}
+                            <li>{{ spec }}</li>
+                            {% endfor %}
+                        </ul>
+                        <div class="ar-card-actions">
+                            {% if item.download_mode %}
+                            <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn {% if item.featured %}ar-btn--primary{% else %}ar-btn--secondary{% endif %} ar-btn--sm" data-ar-download="{{ item.download_mode }}">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span data-ar-download-label>{{ item.download_label }}</span>
+                            </a>
+                            {% endif %}
+                            {% if item.download_mode == 'desktop' %}
+                            <div class="ar-os-group" data-ar-macos-quick hidden>
+                                {% for mf in t.hero.download.macos_formats %}
+                                <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--primary ar-btn--sm" data-ar-asset="{{ mf.key }}">
+                                    <span>{{ mf.label }}</span>
+                                </a>
+                                {% endfor %}
+                            </div>
+                            <div class="ar-os-group" data-ar-linux-quick hidden>
+                                {% for lf in t.hero.download.linux_formats %}
+                                <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--primary ar-btn--sm" data-ar-asset="{{ lf.key }}">
+                                    <span>{{ lf.label }}</span>
+                                </a>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <a href="{{ item.cta_url }}" target="_blank" rel="noopener noreferrer" class="ar-card-link">
+                                <span>{{ item.cta_label }}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+
+                {% if t.platforms.comparison %}
+                <div class="ar-comparison-card">
+                    <div class="ar-comparison-head">
+                        <h3>{{ t.platforms.comparison.title }}</h3>
+                        <p>{{ t.platforms.comparison.subtitle }}</p>
+                    </div>
+                    <div class="ar-table-scroll">
+                        <table class="ar-table ar-comparison-table">
+                            <caption class="visually-hidden">{{ t.platforms.comparison.title }}</caption>
+                            <thead>
+                                <tr>
+                                    {% for col in t.platforms.comparison.columns %}
+                                    <th scope="col">{{ col }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in t.platforms.comparison.rows %}
+                                <tr>
+                                    <th scope="row">{{ row.feature }}</th>
+                                    <td>{{ row.desktop }}</td>
+                                    <td>{{ row.android }}</td>
+                                    <td>{{ row.extension }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Features Bento Grid -->
+        <section id="features" class="ar-section ar-section--alt">
+            <div class="ar-container">
+                <div class="ar-section-head">
+                    <span class="ar-eyebrow">{{ t.features.eyebrow }}</span>
+                    <h2 class="ar-section-title">{{ t.features.heading }}</h2>
+                    <p class="ar-section-intro">{{ t.features.intro }}</p>
+                </div>
+
+                {% if t.features.spotlight %}
+                <article id="chained-run" class="ar-spotlight-card">
+                    <div class="ar-spotlight-head">
+                        <span class="ar-card-tag ar-card-tag--accent">{{ t.features.spotlight.badge }}</span>
+                        <h3>{{ t.features.spotlight.title }}</h3>
+                        <p>{{ t.features.spotlight.summary }}</p>
+                    </div>
+                    <div class="ar-spotlight-grid">
+                        {% for item in t.features.spotlight.flow %}
+                        <div class="ar-spotlight-item">
+                            <span class="ar-spotlight-step">{{ item.step }}</span>
+                            <h4>{{ item.name }}</h4>
+                            <p>{{ item.detail }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </article>
+                {% endif %}
+
+                <div class="ar-bento-grid">
+                    {% for card in t.features.cards %}
+                    <article class="ar-bento-card ar-bento-card--{{ card.size }}">
+                        <span class="ar-card-tag">{{ card.category }}</span>
+                        <h3>{{ card.title }}</h3>
+                        <p>{{ card.description }}</p>
+                        <ul class="ar-spec-list">
+                            {% for b in card.bullets %}
+                            <li>{{ b | escape }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% if card.extras %}
+                        <div class="ar-featured-extras">
+                            <div class="ar-extras-block">
+                                <span class="ar-extras-label">{{ card.extras.formats_label }}</span>
+                                <div class="ar-format-pills">
+                                    {% for fmt in card.extras.formats %}
+                                    <span class="ar-format-pill">{{ fmt }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <div class="ar-inspector-card">
+                                <div class="ar-inspector-head">
+                                    <span>{{ card.extras.inspector_title }}</span>
+                                    <span class="ar-inspector-badge">{{ card.extras.inspector_badge }}</span>
+                                </div>
+                                <dl class="ar-inspector-list">
+                                    {% for item in card.extras.inspector_items %}
+                                    <div class="ar-inspector-row">
+                                        <dt>{{ item.label }}</dt>
+                                        <dd>{{ item.value }}</dd>
+                                    </div>
+                                    {% endfor %}
+                                </dl>
+                            </div>
+
+                            <div class="ar-extras-block">
+                                <span class="ar-extras-label">{{ card.extras.shortcuts_label }}</span>
+                                <ul class="ar-shortcut-grid">
+                                    {% for sc in card.extras.shortcuts %}
+                                    <li class="ar-shortcut-item">
+                                        <kbd class="ar-kbd">{{ sc.keys }}</kbd>
+                                        <span>{{ sc.action }}</span>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Deep-Dive Architecture & Quickstart -->
+        <section id="architecture" class="ar-section">
+            <div class="ar-container">
+                <div class="ar-section-head">
+                    <span class="ar-eyebrow">{{ t.deep_dive.eyebrow }}</span>
+                    <h2 class="ar-section-title">{{ t.deep_dive.heading }}</h2>
+                    <p class="ar-section-intro">{{ t.deep_dive.intro }}</p>
+                </div>
+
+                <div id="quickstart" class="ar-deepdive-shell">
+                    <div class="ar-tabs" data-tabs="architecture">
+                        <div class="ar-tablist" role="tablist" aria-label="{{ t.deep_dive.heading }}">
+                            {% for tab in t.deep_dive.tabs %}
+                            <button type="button"
+                                role="tab"
+                                class="ar-tab"
+                                id="arch-tab-{{ tab.id }}"
+                                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                                tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">
+                                {{ tab.label }}
+                            </button>
+                            {% endfor %}
+                        </div>
+
+                        <div class="ar-tabpanels">
+                            <!-- Tab 1: Lifecycle -->
+                            <div class="ar-tabpanel" role="tabpanel" aria-labelledby="arch-tab-lifecycle" tabindex="0">
+                                <div class="ar-tabpanel-inner">
+                                    <h3 class="ar-panel-title">{{ t.deep_dive.lifecycle.title }}</h3>
+                                    <ol class="ar-pipeline-list">
+                                        {% for st in t.deep_dive.lifecycle.steps %}
+                                        <li class="ar-pipeline-item">
+                                            <span class="ar-pipeline-num">{{ st.step }}</span>
+                                            <div>
+                                                <strong>{{ st.name }}</strong>
+                                                <p>{{ st.detail }}</p>
+                                            </div>
+                                        </li>
+                                        {% endfor %}
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- Tab 2: RBAC & Sync -->
+                            <div class="ar-tabpanel" role="tabpanel" aria-labelledby="arch-tab-rbac" hidden="until-found">
+                                <div class="ar-tabpanel-inner">
+                                    <h3 class="ar-panel-title">{{ t.deep_dive.rbac.title }}</h3>
+                                    <div class="ar-table-scroll">
+                                        <table class="ar-table">
+                                            <thead>
+                                                <tr>
+                                                    {% for col in t.deep_dive.rbac.columns %}
+                                                    <th scope="col">{{ col }}</th>
+                                                    {% endfor %}
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for row in t.deep_dive.rbac.rows %}
+                                                <tr>
+                                                    <td><code>{{ row.role }}</code></td>
+                                                    <td><span class="ar-scope-pill">{{ row.scope }}</span></td>
+                                                    <td>{{ row.caps }}</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab 3: Self-Host & Build -->
+                            <div class="ar-tabpanel" role="tabpanel" aria-labelledby="arch-tab-quickstart" hidden="until-found">
+                                <div class="ar-tabpanel-inner">
+                                    <h3 class="ar-panel-title">{{ t.deep_dive.quickstart.title }}</h3>
+                                    <div class="ar-snippets">
+                                        {% for blk in t.deep_dive.quickstart.blocks %}
+                                        <div class="ar-snippet">
+                                            <div class="ar-snippet-head">
+                                                <span>{{ blk.label }}</span>
+                                                <button type="button" class="ar-copy-btn" data-copy-target="snippet-{{ forloop.index }}">
+                                                    Copy
+                                                </button>
+                                            </div>
+                                            <pre id="snippet-{{ forloop.index }}" class="ar-code-block"><code>{{ blk.code | strip }}</code></pre>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab 4: Tech Stack -->
+                            <div class="ar-tabpanel" role="tabpanel" aria-labelledby="arch-tab-stack" hidden="until-found">
+                                <div class="ar-tabpanel-inner">
+                                    <h3 class="ar-panel-title">{{ t.deep_dive.stack.title }}</h3>
+                                    <dl class="ar-stack-list">
+                                        {% for item in t.deep_dive.stack.items %}
+                                        <div class="ar-stack-row">
+                                            <dt>{{ item.layer }}</dt>
+                                            <dd>{{ item.tech }}</dd>
+                                        </div>
+                                        {% endfor %}
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy & Data Ownership -->
+        <section class="ar-section ar-section--alt">
+            <div class="ar-container">
+                <div class="ar-privacy-banner">
+                    <div class="ar-privacy-logo">
+                        <img src="{{ site.baseurl }}/images/airrest/logo.png" alt="AirREST" width="180" height="100" loading="lazy" />
+                    </div>
+                    <div class="ar-privacy-copy">
+                        <span class="ar-eyebrow">{{ t.privacy.eyebrow }}</span>
+                        <h2>{{ t.privacy.heading }}</h2>
+                        <p>{{ t.privacy.body }}</p>
+                        <div class="ar-privacy-actions">
+                            <a href="{{ t.meta.github_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--secondary ar-btn--sm">
+                                {{ t.privacy.cta_repo }}
+                            </a>
+                            <a href="{{ t.meta.changelog_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--ghost ar-btn--sm" data-ar-version-template="{{ t.privacy.cta_changelog_template }}">
+                                {{ t.privacy.cta_changelog }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        {% if t.faq and t.faq.items %}
+        <section id="faq" class="ar-section">
+            <div class="ar-container">
+                <div class="ar-section-head">
+                    <span class="ar-eyebrow">{{ t.faq.eyebrow }}</span>
+                    <h2 class="ar-section-title">{{ t.faq.heading }}</h2>
+                    <p class="ar-section-intro">{{ t.faq.intro }}</p>
+                </div>
+
+                <div class="ar-faq-list">
+                    {% for item in t.faq.items %}
+                    <details class="ar-faq-item"{% if forloop.first %} open{% endif %}>
+                        <summary class="ar-faq-question">
+                            <span>{{ item.question }}</span>
+                        </summary>
+                        <div class="ar-faq-answer">
+                            <p>{{ item.answer }}</p>
+                        </div>
+                    </details>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Bottom CTA -->
+        <section class="ar-section ar-section--alt ar-cta-section">
+            <div class="ar-container ar-cta-box">
+                <h2>{{ t.cta_bottom.heading }}</h2>
+                <p>{{ t.cta_bottom.subtext }}</p>
+                <div class="ar-hero-actions ar-hero-actions--center">
+                    <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--primary" data-ar-download="auto">
+                        <span data-ar-download-label>{{ t.cta_bottom.download }}</span>
+                    </a>
+                    <div class="ar-os-group" data-ar-macos-quick hidden>
+                        {% for mf in t.hero.download.macos_formats %}
+                        <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--primary" data-ar-asset="{{ mf.key }}">
+                            <span>{{ mf.label }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    <div class="ar-os-group" data-ar-linux-quick hidden>
+                        {% for lf in t.hero.download.linux_formats %}
+                        <a href="{{ t.meta.releases_latest_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--primary" data-ar-asset="{{ lf.key }}">
+                            <span>{{ lf.label }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    <a href="{{ t.meta.chrome_store_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--secondary">
+                        {{ t.cta_bottom.primary }}
+                    </a>
+                    <a href="{{ t.meta.github_url }}" target="_blank" rel="noopener noreferrer" class="ar-btn ar-btn--ghost">
+                        {{ t.cta_bottom.secondary }}
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="ar-footer">
+        <div class="ar-container ar-footer-inner">
+            <a href="{{ t.nav.portfolio_url }}" class="ar-footer-portfolio">{{ t.cta_bottom.back_portfolio }}</a>
+            {% include footer.html %}
+        </div>
+    </footer>
+
+    <dialog id="ar-lightbox" class="ar-lightbox" aria-labelledby="ar-lightbox-title" closedby="any">
+        <div class="ar-lightbox-head">
+            <h1 id="ar-lightbox-title" class="ar-lightbox-title"></h1>
+            <div class="ar-lightbox-controls">
+                <button type="button" id="ar-lightbox-prev" class="ar-icon-btn" aria-label="{{ t.screenshots.prev_label }}">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" id="ar-lightbox-next" class="ar-icon-btn" aria-label="{{ t.screenshots.next_label }}">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+                <form method="dialog">
+                    <button type="submit" class="ar-icon-btn" aria-label="{{ t.screenshots.close_label }}" autofocus>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="ar-lightbox-stage">
+            <img id="ar-lightbox-img" src="" alt="" class="ar-lightbox-img" />
+        </div>
+        <p id="ar-lightbox-caption" class="ar-lightbox-caption"></p>
+    </dialog>
+
+    <div id="ar-announcer" class="visually-hidden" aria-live="polite"></div>
+    <script type="application/json" id="ar-download-config">
+    {
+        "apiUrl": "https://api.github.com/repos/adiputera/AirREST/releases/latest",
+        "releasesUrl": {{ t.meta.releases_url | jsonify }},
+        "releasesLatestUrl": {{ t.meta.releases_latest_url | jsonify }},
+        "osLabels": {{ t.hero.download.os_labels | jsonify }}
+    }
+    </script>
+    <script src="{{ site.baseurl }}/src/airrest.min.js?v={{ site.asset_version }}" defer></script>
+</body>
+</html>

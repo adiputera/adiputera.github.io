@@ -64,6 +64,8 @@ navigation:
           url: "/tags"
     - text: "FAQ"
       url: "/faq-id"
+    - text: "AirREST"
+      url: "/air-rest-id"
 
 links:
   short_version_label: "Ingin detail lebih lanjut?"

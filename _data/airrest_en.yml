@@ -1,0 +1,643 @@
+# AirREST Product Landing Page (English)
+
+meta:
+  brand: "AirREST"
+  version: "v1.19.0"
+  license: "MIT Open Source"
+  github_url: "https://github.com/adiputera/AirREST"
+  chrome_store_url: "https://chromewebstore.google.com/detail/airrest-rest-client/kpajbolnoepgalhoinilfdfpcmgbdlld"
+  releases_url: "https://github.com/adiputera/AirREST/releases"
+  releases_latest_url: "https://github.com/adiputera/AirREST/releases/latest"
+  build_docs_url: "https://github.com/adiputera/AirREST/blob/main/BUILD.md"
+  auth_matrix_url: "https://github.com/adiputera/AirREST/blob/main/AUTHORIZATION_MATRIX.md"
+  api_contract_url: "https://github.com/adiputera/AirREST/blob/main/backend/API_CONTRACT.md"
+  changelog_url: "https://github.com/adiputera/AirREST/blob/main/CHANGELOG.md"
+
+nav:
+  skip_to_content: "Skip to main content"
+  portfolio_label: "Portfolio"
+  portfolio_url: "/"
+  items:
+    - label: "Screenshots"
+      href: "#screenshots"
+    - label: "Platforms"
+      href: "#platforms"
+    - label: "Features"
+      href: "#features"
+    - label: "Architecture"
+      href: "#architecture"
+    - label: "FAQ"
+      href: "#faq"
+  cta_install: "Download App"
+  menu_toggle_label: "Toggle navigation menu"
+  theme_toggle_dark: "Dark"
+  theme_toggle_light: "Light"
+  theme_toggle_aria: "Toggle color theme"
+
+hero:
+  badge_version: "v1.19.0 Released"
+  badge_version_template: "{tag} Released"
+  badge_detail: "MIT Open Source · Native Desktop, Android & Chrome Extension"
+  headline: "API Testing Without Cloud Lock-In or Telemetry"
+  subheadline: "A fast, multi-tab API studio built primarily as a native Desktop (macOS, Windows, Linux) and Android app via Tauri v2, plus a lightweight Chrome Extension companion. Work 100% offline in IndexedDB or sync with your self-hosted Go + PostgreSQL server."
+  primary_cta: "Chrome Extension"
+  download_cta: "Download App (Releases)"
+  secondary_cta: "View on GitHub"
+  tertiary_cta: "Desktop & Self-Hosting"
+  extension_note: "Chrome Extension is a lightweight browser companion (max 30 VUs, no custom mTLS/proxy UI or NTLMv2)."
+  download:
+    picker_summary: "All platforms & direct installers"
+    view_all_releases: "View all releases on GitHub"
+    view_release_template: "View release {tag} on GitHub"
+    os_labels:
+      windows_x64: "Download for Windows (.exe)"
+      android_arm64: "Download for Android (.apk)"
+      android_x64: "Download for Android (x86_64 .apk)"
+      desktop_fallback: "Download Desktop (Releases)"
+      unknown: "Download App (Releases)"
+    macos_formats:
+      - key: "macos_arm64"
+        label: "macOS (Apple Silicon)"
+      - key: "macos_x64"
+        label: "macOS (Intel)"
+    linux_formats:
+      - key: "linux_deb"
+        label: "Download .deb"
+      - key: "linux_rpm"
+        label: "Download .rpm"
+      - key: "linux_appimage"
+        label: "Download .AppImage"
+    assets:
+      - key: "windows_exe"
+        label: "Windows Installer (.exe)"
+      - key: "windows_msi"
+        label: "Windows MSI (.msi)"
+      - key: "macos_arm64"
+        label: "macOS Apple Silicon (.dmg)"
+      - key: "macos_x64"
+        label: "macOS Intel (.dmg)"
+      - key: "linux_appimage"
+        label: "Linux AppImage (.AppImage)"
+      - key: "linux_deb"
+        label: "Linux Debian / Ubuntu (.deb)"
+      - key: "linux_rpm"
+        label: "Linux Fedora / RHEL (.rpm)"
+      - key: "android_arm64"
+        label: "Android ARM64 (.apk)"
+  highlights:
+    - label: "Chained Run Workflows"
+      detail: "No-code extractors, Run If / Skip If rules, async polling, and partial runs"
+    - label: "Native 10k VU Load & Stress"
+      detail: "Built-in Tokio + reqwest engine with breaking-point analysis on Desktop"
+    - label: "Two-Way Visual JSONC"
+      detail: "Comment out JSON lines in Raw, preview grayed in Tree, strip cleanly on Send"
+    - label: "Zero Cloud Lock-In"
+      detail: "100% local IndexedDB or self-hosted Go + PostgreSQL sync server"
+
+studio_preview:
+  aria_label: "Interactive AirREST Studio Preview"
+  window_title: "AirREST Studio · Workspace: Production API"
+  tabs:
+    - id: "request"
+      label: "Request Builder"
+    - id: "chained"
+      label: "Chained Run"
+    - id: "scripting"
+      label: "pm.* Sandbox"
+    - id: "runner"
+      label: "Load & Stress"
+    - id: "auth"
+      label: "Auth & OIDC"
+  request_panel:
+    endpoint_label: "Interactive Endpoint Preset"
+    presets:
+      - id: "token"
+        method: "POST"
+        url: "{{baseUrl}}/api/v1/auth/token"
+        resolved: "https://api.example.internal/api/v1/auth/token"
+        status: "200 OK"
+        latency: "42 ms"
+        size: "1.42 KB"
+        headers:
+          - key: "Content-Type"
+            val: "application/json"
+            badge: "From Body"
+          - key: "Authorization"
+            val: "Basic ••••••••"
+            badge: "Inherited · Collection"
+        body: |
+          {
+            // JSONC comments are stripped automatically on Send
+            "grant_type": "client_credentials",
+            "scope": "collections:write reports:sync",
+            "nonce": "{{$guid}}"
+          }
+        response: |
+          {
+            "token_type": "Bearer",
+            "expires_in": 3600,
+            "access_token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...",
+            "workspace": {
+              "mode": "cloud_sync",
+              "role": "maintainer"
+            }
+          }
+      - id: "collections"
+        method: "GET"
+        url: "{{baseUrl}}/api/v1/collections?scope={{projectId}}"
+        resolved: "https://api.example.internal/api/v1/collections?scope=proj_01J9"
+        status: "200 OK"
+        latency: "28 ms"
+        size: "3.18 KB"
+        headers:
+          - key: "Authorization"
+            val: "Bearer {{token}}"
+            badge: "From Auth"
+          - key: "Accept"
+            val: "application/json"
+            badge: "Manual"
+        body: |
+          // Query parameters sync two-way with the URL bar
+          // :path variables and {{env}} tokens resolve live
+        response: |
+          {
+            "items": [
+              {
+                "id": "col_checkout_v2",
+                "name": "Checkout Core API",
+                "version": 14,
+                "min_role": "contributor"
+              }
+            ],
+            "sync_cursor": "2026-12-07T04:15:00Z"
+          }
+      - id: "sync"
+        method: "PUT"
+        url: "{{baseUrl}}/api/v1/environments/:envId"
+        resolved: "https://api.example.internal/api/v1/environments/env_staging"
+        status: "409 Conflict"
+        latency: "19 ms"
+        size: "0.48 KB"
+        headers:
+          - key: "Authorization"
+            val: "Bearer {{token}}"
+            badge: "From Auth"
+          - key: "If-Match"
+            val: "v7"
+            badge: "OCC Guard"
+        body: |
+          {
+            "name": "Staging EU",
+            "base_version": 7,
+            "variables": [
+              { "key": "GATEWAY_URL", "initial_value": "https://stg.api.internal" }
+            ]
+          }
+        response: |
+          {
+            "error": "version_conflict",
+            "message": "Server is at version 8. Review diff side-by-side.",
+            "server_version": 8,
+            "local_base_version": 7
+          }
+  chained_panel:
+    title: "Saved Chain Workflow · Order Provisioning & Async Poll"
+    steps:
+      - num: "01"
+        method: "POST"
+        path: "/api/v1/orders"
+        rule: "Extract $.orderId & Location header (1-click JSONPath picker)"
+        badge: "PASS · 34 ms"
+      - num: "02"
+        method: "GET"
+        path: "/api/v1/orders/{{orderId}}/status"
+        rule: "Poll Until $.state == READY (Exponential backoff, Fail Early on FAILED)"
+        badge: "3 ATTEMPTS"
+      - num: "03"
+        method: "POST"
+        path: "/api/v1/orders/{{orderId}}/invoice"
+        rule: "Run If {{billingEnabled}} == true · Partial Run: Run from here"
+        badge: "PASS · 41 ms"
+    footer_note: "Includes non-mutating per-step overrides, CSV/JSON data iterations, .airrest-chain.json sharing, and JUnit XML / Markdown / HTML exports."
+  scripting_panel:
+    title: "Isolated Sandbox (2000ms Guard · QuickJS WASM / MV3 Iframe)"
+    code: |
+      // Pre-request or Post-response test script
+      pm.test("Status is 200 OK", () => {
+        pm.response.to.have.status(200);
+      });
+
+      const data = pm.response.json();
+      if (data.access_token) {
+        pm.environment.set("token", data.access_token);
+      }
+
+      // Guarded sub-requests & dynamic auth overrides
+      const sig = CryptoJS.HmacSHA256(pm.request.url.toString(), pm.variables.get("secret"));
+      pm.request.headers.upsert({ key: "X-Signature", value: sig.toString() });
+    results:
+      - name: "Status is 200 OK"
+        status: "PASS"
+      - name: "Environment Updated: {{token}}"
+        status: "SYNC"
+  runner_panel:
+    title: "Desktop Native Load & Stress Engine (Tokio + reqwest)"
+    kpis:
+      - label: "Peak Load (Desktop)"
+        value: "10,000 VUs"
+      - label: "P95 Latency"
+        value: "118 ms"
+      - label: "Breaking Point"
+        value: "Step 14 · 4,200 VUs"
+      - label: "SLA Status"
+        value: "EVALUATED"
+    steps:
+      - label: "Load Profiles"
+        detail: "Fixed, Ramp Up, Spike, Peak, and 2D draggable Staircase (12 steps)"
+      - label: "Stress Test Sub-Mode"
+        detail: "Step-up VUs with rolling-window auto-stop and 3-status saturation report"
+      - label: "Chained Workflows"
+        detail: "JSONPath / Header / Regex extractors, Run If / Skip If, Retry & Polling"
+  auth_panel:
+    title: "13+ Auth Schemes with Collection-to-Request Inheritance"
+    schemes:
+      - name: "OAuth 2.0 + OIDC"
+        detail: "Auth Code + PKCE, Device Flow (RFC 8628), JWT Assertion (RFC 7523), Discovery Auto-Fill"
+      - name: "JWT Bearer"
+        detail: "13 algorithms (HS*, RS*, ES*, PS*, EdDSA) with encrypted PEM passphrase support"
+      - name: "AWS Signature v4"
+        detail: "Header and presigned query modes, automatic *.amazonaws.com inference, S3 URI rules"
+      - name: "OAuth 1.0, Digest, Hawk, EdgeGrid, ASAP, NTLM"
+        detail: "Full RFC signing, Pre-Flight Auth Health & JWT Inspector, Secret Leak Guard"
+
+screenshots:
+  eyebrow: "Product Gallery"
+  heading: "AirREST in Action"
+  intro: "Actual captures from the studio across desktop and mobile viewports. Click any screenshot to inspect it full size."
+  zoom_hint: "Click to zoom"
+  close_label: "Close preview"
+  prev_label: "Previous"
+  next_label: "Next"
+  placeholder_badge: "Screenshot Placeholder"
+  path_label: "File:"
+  size_label: "Recommended:"
+  slots:
+    - id: "studio"
+      layout: "wide"
+      aspect: "16 / 10"
+      title: "1. Desktop Studio Workspace"
+      dimensions: "1253 × 783 px · WebP"
+      image: "/images/airrest/screenshot-studio.webp"
+      alt: "AirREST Desktop Studio showing Request Builder, Path Variables, and JSON Response Inspector"
+      guide: "Multi-tab workspace with {{stress_base_url}} resolution, Query Params, Path Variables (:id), and a 200 OK JSON response."
+    - id: "chained"
+      layout: "half"
+      aspect: "16 / 10"
+      title: "2. Chained Run Workflow"
+      dimensions: "1254 × 784 px · WebP"
+      image: "/images/airrest/screenshot-chained-run.webp"
+      alt: "AirREST Chained Run multi-step workflow with secret extractors and polling"
+      guide: "Multi-step Chain Pipeline with secret {{token}} extractors, Per-Step Overrides, Run If / Skip If rules, and Retry & Async Polling."
+    - id: "stress"
+      layout: "half"
+      aspect: "16 / 10"
+      title: "3. Performance & Stress Test Report"
+      dimensions: "1260 × 788 px · WebP"
+      image: "/images/airrest/screenshot-stress-test.webp"
+      alt: "AirREST Stress Test runner KPIs and Breaking Point analysis"
+      guide: "Native Rust Engine Stress Test report showing Pre-run Setup, Breaking Point detection at 130 VUs, and P90/P95/P99 latency metrics."
+    - id: "payload-builder"
+      layout: "half"
+      aspect: "16 / 10"
+      title: "4. Visual Payload Builder & JSONC"
+      dimensions: "1254 × 784 px · WebP"
+      image: "/images/airrest/screenshot-payload-builder.webp"
+      alt: "AirREST Visual Payload Builder showing typed JSON tree, ISO-8601 date, and commented-out JSONC field"
+      guide: "Two-way Visual Payload Editor with nested lists/objects, ISO-8601 date presets, 7 data types, and grayed-out // JSONC comments."
+    - id: "android"
+      layout: "phone"
+      aspect: "371 / 783"
+      title: "5. Mobile & Android Layout"
+      dimensions: "371 × 783 px · WebP"
+      image: "/images/airrest/screenshot-android.webp"
+      alt: "AirREST responsive mobile layout testing POST /api/orders with JSONC payload and 201 Created response"
+      guide: "Responsive mobile UI with overflow tab bar, Raw JSONC comment editor, and formatted 201 Created response."
+
+platforms:
+  eyebrow: "Multi-Target Distribution"
+  heading: "Native First, With a Lightweight Browser Companion"
+  intro: "Built as a TypeScript monorepo sharing @airrest/common. Use the native Desktop or Android apps for full transport control and high-concurrency load testing, or the Chrome Extension for quick in-browser checks."
+  items:
+    - tag: "Primary · Native Desktop"
+      featured: true
+      title: "macOS, Windows & Linux (Tauri v2)"
+      download_mode: "desktop"
+      download_label: "Download Desktop (Releases)"
+      summary: "Full-featured native Rust core with connection-pooled HTTP, OS keyring vaults, local transport controls, and in-app signed auto-updates."
+      specs:
+        - "Tokio + reqwest load engine up to 10,000 Virtual Users"
+        - "Domain-scoped mTLS PEM certificates, custom HTTP/HTTPS proxy & NTLMv2"
+        - "Ignore SSL errors toggle for local self-signed certs + QuickJS WASM worker pool"
+      cta_label: "Build & Release Guide"
+      cta_url: "https://github.com/adiputera/AirREST/blob/main/BUILD.md"
+    - tag: "Mobile Client"
+      title: "Android App"
+      download_mode: "android"
+      download_label: "Download Android APK"
+      summary: "Debug staging APIs and inspect collections on the go using an ARM64 native build with hardware-backed credential encryption."
+      specs:
+        - "AES-GCM credential encryption backed by Android Keystore"
+        - "Isolated QuickJS WASM script runtime and Cookie Jar"
+        - "Up to 15 VUs in mobile Performance Runner (Preview)"
+      cta_label: "Android Build Docs"
+      cta_url: "https://github.com/adiputera/AirREST/blob/main/BUILD.md"
+    - tag: "Team Portal & Backend"
+      title: "AirREST Hub + Go 1.26 Sync Engine"
+      summary: "Self-host team collaboration on your own PostgreSQL instance with Docker, Vercel, or any backend implementing the OpenAPI 3.1.0 contract."
+      specs:
+        - "RBAC matrix: superadmin, access_manager, auditor, admin, user"
+        - "Collection & Environment min_role visibility + OCC versioning"
+        - "1-hour access JWT + 7-day rolling refresh session guard"
+      cta_label: "API Contract (OpenAPI 3.1)"
+      cta_url: "https://github.com/adiputera/AirREST/blob/main/backend/API_CONTRACT.md"
+    - tag: "Secondary · Browser Companion"
+      is_secondary: true
+      title: "Google Chrome Extension (Manifest V3)"
+      summary: "Convenient in-browser client for quick REST debugging without CORS proxies, available in Full and 100% Offline editions."
+      specs:
+        - "Direct HTTP/HTTPS dispatch via Chrome host permissions + chrome.cookies manager"
+        - "Limit: Runner capped at 30 VUs (browser HTTP/1.1 socket bounds)"
+        - "Limit: No custom mTLS certificates, proxy UI, Ignore SSL toggle, or NTLMv2"
+      cta_label: "Chrome Web Store"
+      cta_url: "https://chromewebstore.google.com/detail/airrest-rest-client/kpajbolnoepgalhoinilfdfpcmgbdlld"
+  comparison:
+    title: "Desktop vs Android vs Chrome Extension"
+    subtitle: "Choose the native Desktop app for full transport control and high-concurrency load tests, or the Chrome Extension for quick in-browser checks."
+    columns: ["Capability", "Desktop (Tauri v2)", "Android (Preview)", "Chrome Extension (MV3)"]
+    rows:
+      - feature: "Performance & Stress Runner"
+        desktop: "Up to 10,000 VUs (Tokio + reqwest)"
+        android: "Up to 15 VUs (Preview)"
+        extension: "Up to 30 VUs (browser socket bounds)"
+      - feature: "mTLS Client Certificates"
+        desktop: "Domain-scoped PEM certs"
+        android: "Not available"
+        extension: "Managed by Chrome / OS"
+      - feature: "Custom HTTP/HTTPS Proxy"
+        desktop: "Per-app proxy + NO_PROXY + Keyring"
+        android: "Not available"
+        extension: "Managed by Chrome / OS"
+      - feature: "NTLMv2 Authentication"
+        desktop: "Full socket-level handshake"
+        android: "Hybrid JS fallback"
+        extension: "Config round-trip only"
+      - feature: "Self-Signed SSL Certs"
+        desktop: "Ignore SSL errors toggle"
+        android: "Ignore SSL errors toggle"
+        extension: "Trust in browser tab first"
+      - feature: "Script Sandbox"
+        desktop: "QuickJS WASM pool (64 MiB heap)"
+        android: "QuickJS WASM (64 MiB heap)"
+        extension: "MV3 sandbox.html iframe"
+      - feature: "Credential Storage"
+        desktop: "OS Keychain / Cred Manager / Secret Service"
+        android: "Android Keystore AES-GCM"
+        extension: "Browser storage + chrome.cookies"
+      - feature: "Updates"
+        desktop: "Signed GitHub in-app auto-updater"
+        android: "In-app release notice (APK)"
+        extension: "Chrome Web Store auto-update"
+
+features:
+  eyebrow: "What Sets AirREST Apart"
+  heading: "Built for Real API Workflows, Not Just Single Requests"
+  intro: "AirREST goes beyond basic request-response forms with workflow chaining, visual JSONC editing, and native stress testing built straight into the studio."
+  spotlight:
+    badge: "Standout Feature · Chained Run"
+    title: "Visual Multi-Step Chained Runs with Extractors, Conditions & Async Polling"
+    summary: "Chain requests across different collections and folders (even repeating the same endpoint with non-mutating overrides) without writing glue scripts. Capture values with one click from live responses, branch conditionally, poll async jobs until ready, or resume mid-chain from cached variable snapshots."
+    flow:
+      - step: "Step 01"
+        name: "One-Click JSONPath & Header Extractors"
+        detail: "Pick JSONPath, Header, HTTP Status, or Regex values directly from a live response without manual scripting."
+      - step: "Step 02"
+        name: "Conditional Run If / Skip If Rules"
+        detail: "Multi-rule condition builder with Skip & continue or clean Early Exit based on extracted chain variables."
+      - step: "Step 03"
+        name: "Retry & Poll Until Ready"
+        detail: "Fixed or exponential backoff polling with Stop & Fail Early If guards, Max Wait bounds, and full Attempt History."
+      - step: "Step 04"
+        name: "Partial Run & Shareable Bundles"
+        detail: "Execute Run up to here or Run from here using cached session snapshots, and export .airrest-chain.json or .airrest-report.json."
+  cards:
+    - size: "featured"
+      category: "Studio Workspace"
+      title: "Multi-Tab Request Builder & Visual Payload Tree"
+      description: "Manage concurrent request tabs with overflow navigation, 50-step per-tab Undo/Redo, and a draggable split-pane layout persisted per workspace."
+      bullets:
+        - "Bidirectional URL, query string, and :path variable synchronization"
+        - "CodeMirror 6 editor with code folding, Tab indentation, and JSONC comment stripping on Send"
+        - "Visual Payload Builder (JSON & XML) with 3-way Builder / Preview / Raw toggle"
+        - "Global Ctrl+V / Cmd+V cURL paste from anywhere in the window"
+        - "Postman-compatible Saved Examples (item.response[]) and XSS-safe Markdown Overview docs"
+      extras:
+        formats_label: "Supported Request Body Formats"
+        formats:
+          - "JSON / JSONC"
+          - "Visual Tree"
+          - "GraphQL"
+          - "XML"
+          - "Form-Data"
+          - "URL-Encoded"
+          - "Binary"
+        inspector_title: "Response Inspector & Memory Guard"
+        inspector_badge: "128 MiB LRU"
+        inspector_items:
+          - label: "Format Views"
+            value: "Pretty / Raw JSON, XML, CSV, Image (PNG, SVG, WebP, AVIF), and Binary card"
+          - label: "Bit-Exact Download"
+            value: "Retains raw bytes with RFC 6266/5987 filenames and gzip/deflate/brotli decode"
+          - label: "Safety Bounds"
+            value: "AbortController cancellation, 300s deadline, and 10 MiB stream body cap"
+        shortcuts_label: "Studio Keyboard Shortcuts"
+        shortcuts:
+          - keys: "Ctrl / Cmd + Enter"
+            action: "Send request"
+          - keys: "Ctrl / Cmd + S"
+            action: "Save to collection"
+          - keys: "Ctrl / Cmd + Z / Y"
+            action: "50-step undo / redo"
+          - keys: "Ctrl / Cmd + V"
+            action: "Instant cURL paste"
+          - keys: "Ctrl / Cmd + /"
+            action: "Toggle JSONC comment"
+          - keys: "Alt + W"
+            action: "Safe close tab"
+    - size: "standard"
+      category: "Automation & Load"
+      title: "Functional, Chained & Stress Runners"
+      description: "Run collections sequentially, chain multi-step workflows with declarative JSONPath/Regex extractors and polling, or push load curves up to 10,000 VUs on Desktop."
+      bullets:
+        - "CSV/JSON Data Files (Sequential, Random, Per-VU Partition)"
+        - "Stress Test step-up scheduler with breaking-point and saturation diagnostics"
+        - "Shareable sanitized .airrest-report.json + HTML, JSON, CSV, JUnit XML & Markdown exports"
+    - size: "standard"
+      category: "Authorization"
+      title: "13+ Auth Schemes & Pre-Flight Health"
+      description: "Configure credentials once at Collection or Folder level with inheritance down to Requests, backed by live read-only Header/Param previews."
+      bullets:
+        - "OAuth 2.0 + OIDC Discovery, JWT Bearer (13 algs), AWS SigV4, OAuth 1.0, Digest, Hawk, EdgeGrid, ASAP, NTLM"
+        - "1-click Auth setup from HTTP 401 WWW-Authenticate challenges"
+        - "Inline Secret Leak Guard and <REDACTED> toggle for cURL, .http, and JSON exports"
+    - size: "standard"
+      category: "Interoperability"
+      title: "Postman v2.1 & .http / .rest Parity"
+      description: "Migrate existing collections without losing folder auth, scripts, variables, or saved examples."
+      bullets:
+        - "Multi-file import checklist with diff inspector and Copy/Replace resolution"
+        - "VS Code REST Client & JetBrains .http / .rest and http-client.env.json support"
+        - "Strict Initial Value vs local Current Value separation to prevent secret leaks"
+    - size: "standard"
+      category: "Scripting"
+      title: "Sandboxed pm.* & CryptoJS Engine"
+      description: "Write pre-request signatures and post-response Chai assertions inside an isolated runtime bounded by a 2000ms timeout guard."
+      bullets:
+        - "pm.environment, pm.collectionVariables, pm.variables precedence"
+        - "pm.request.auth ephemeral overrides & pm.sendRequest() sub-requests"
+        - "Writable pm.cookies / pm.cookies.jar() and built-in CryptoJS (AES, HMAC, SHA)"
+    - size: "wide"
+      category: "Workspaces & Privacy"
+      title: "Local-First IndexedDB or Self-Hosted Team Sync"
+      description: "Switch between isolated Offline Workspaces, Personal Cloud Workspaces, and Team Projects with scoped tabs, history, and active environments."
+      bullets:
+        - "Zero central SaaS telemetry or publisher-hosted database: you own your server and data"
+        - "12-hour client cache with background delta pulls and Optimistic Concurrency Control (HTTP 409 diff modal)"
+        - "Manual Sync to Cloud for sanitized Performance, Functional, and Chained run reports"
+
+deep_dive:
+  eyebrow: "Technical Architecture"
+  heading: "Under the Hood"
+  intro: "Inspect how AirREST isolates scripts, enforces RBAC across teams, and deploys from source."
+  tabs:
+    - id: "lifecycle"
+      label: "Execution Lifecycle"
+    - id: "rbac"
+      label: "RBAC & Sync"
+    - id: "quickstart"
+      label: "Self-Host & Build"
+    - id: "stack"
+      label: "Tech Stack"
+  lifecycle:
+    title: "5-Stage Request & Script Pipeline"
+    steps:
+      - step: "01"
+        name: "Pre-Flight & Auth Inheritance"
+        detail: "Resolves Request -> Folder -> Collection auth, checks OAuth 2.0 30s token expiry, and flags unresolved {{variables}}."
+      - step: "02"
+        name: "Pre-Request Sandbox (2000ms)"
+        detail: "Runs JS in MV3 iframe or QuickJS WASM (64 MiB heap). Aborts dispatch immediately on uncaught errors to protect remote APIs."
+      - step: "03"
+        name: "Variable Interpolation & JSONC Strip"
+        detail: "Evaluates Collection < Environment < Data < Local variables, strips // and /* */ comments, and attaches Cookie Jar headers."
+      - step: "04"
+        name: "Direct Transport Dispatch"
+        detail: "Sends HTTP/HTTPS via Chrome host permissions or native Rust reqwest (with mTLS, proxy, and 300s deadline / 10 MiB stream guard)."
+      - step: "05"
+        name: "Post-Response Tests & 128 MiB LRU"
+        detail: "Executes pm.test() assertions, updates session variables, captures Set-Cookie, and caches raw bytes for bit-exact download."
+  rbac:
+    title: "Self-Hosted Security & Role Hierarchy"
+    columns: ["Role / Layer", "Scope", "Capabilities"]
+    rows:
+      - role: "superadmin"
+        scope: "System"
+        caps: "Full system management, user provisioning, global feature controls, audit logs"
+      - role: "access_manager"
+        scope: "System UAM"
+        caps: "Manage non-root/non-auditor users, teams, and projects without universal workspace data bypass"
+      - role: "auditor"
+        scope: "Compliance"
+        caps: "Read-only access to security audit logs, feature controls, and user/team/project directories"
+      - role: "admin / maintainer"
+        scope: "Team Project"
+        caps: "Manage project members, set resource min_role gates, upload/delete shared cloud reports"
+      - role: "contributor / reader"
+        scope: "Team Project"
+        caps: "Create/edit items & sync reports (contributor) or inspect & run collections (reader)"
+  quickstart:
+    title: "Build from Source or Spin Up Sync Backend"
+    blocks:
+      - label: "Chrome Extension (Full & Offline)"
+        code: |
+          git clone https://github.com/adiputera/AirREST.git
+          cd AirREST && npm install
+          npm run build           # Full Edition -> apps/extension/dist/
+          npm run build:offline   # 100% Offline -> apps/extension/dist-offline/
+      - label: "Desktop & Android (Tauri v2)"
+        code: |
+          npm run dev:desktop     # Run Desktop studio locally
+          npm run build:desktop   # Build .dmg / .deb / .AppImage / .msi / .exe
+          npm run build:android   # Build ARM64 release APK
+      - label: "Self-Hosted Backend (Go + PostgreSQL) & Hub"
+        code: |
+          cd backend && cp .env.example .env
+          docker compose up -d postgres
+          go run cmd/server/main.go   # Starts API on :8080 with auto-migrations
+          # Optional Hub portal: npm run dev:hub (or docker build -f apps/hub/Dockerfile)
+  stack:
+    title: "Verified Technology Matrix"
+    items:
+      - layer: "Frontend Studio"
+        tech: "React 19, TypeScript, Vite 8, Tailwind CSS v4, Zustand, CodeMirror 6"
+      - layer: "Extension Runtime"
+        tech: "Chrome Manifest V3, IndexedDB (unlimitedStorage), sandbox.html iframe, webRequest, chrome.cookies"
+      - layer: "Native Desktop & Mobile"
+        tech: "Tauri v2 (Rust), Tokio, reqwest, OS Keyring / Android Keystore, quickjs-emscripten (WASM)"
+      - layer: "Backend & Hub"
+        tech: "Go 1.26, Chi Router, PostgreSQL (pgx), HS256 JWT + Rolling Refresh Tokens, OpenAPI 3.1.0"
+      - layer: "Quality & Testing"
+        tech: "51 automated test scripts covering 62 test suites, ESLint, TypeScript strict checks, Go tests"
+
+privacy:
+  eyebrow: "Data Ownership"
+  heading: "No Central Server, No Telemetry, MIT Licensed"
+  body: "AirREST runs on your machine. Requests go straight from your browser or desktop client to your target API, and collections stay inside local IndexedDB unless you explicitly connect your own self-hosted Go + PostgreSQL instance."
+  cta_repo: "Inspect Source on GitHub"
+  cta_changelog: "Read Changelog (v1.19.0)"
+  cta_changelog_template: "Read Changelog ({tag})"
+
+faq:
+  eyebrow: "FAQ"
+  heading: "Frequently Asked Questions"
+  intro: "Common questions about offline usage, native vs extension limits, and self-hosting."
+  items:
+    - question: "Do I need an account or cloud server to use AirREST?"
+      answer: "No. AirREST runs 100% offline using local IndexedDB storage with no login required. Cloud sync is completely optional for teams that want to host their own Go and PostgreSQL instance."
+    - question: "Why does the Desktop app support 10,000 VUs while the Chrome Extension caps at 30 VUs?"
+      answer: "The Desktop app runs a native Rust Tokio and reqwest HTTP connection pool without browser socket restrictions. Chrome Extensions are bounded by browser HTTP/1.1 per-host connection limits and extension memory constraints."
+    - question: "Can I import existing Postman collections or VS Code .http files?"
+      answer: "Yes. AirREST imports and exports Postman Collection v2.1.0 and Environment JSON files with a visual diff inspector, plus VS Code REST Client and JetBrains .http / .rest files, http-client.env.json, and instant Ctrl+V cURL paste."
+    - question: "How does Chained Run differ from a regular collection runner?"
+      answer: "Chained Run lets you compose multi-step workflows across collections and folders with one-click JSONPath, header, status, and regex extractors, Run If / Skip If conditional branching, fixed or exponential Retry & Poll Until async polling, and partial runs (Run up to here / Run from here) using cached session variables."
+    - question: "Do I have to use the Go backend for team synchronization?"
+      answer: "No. The synchronization protocol is documented as an OpenAPI 3.1.0 specification (backend/openapi.yaml and API_CONTRACT.md), so you can deploy the included Go + PostgreSQL backend or implement a compatible server in Java, TypeScript, Python, or Rust."
+    - question: "Are pre-request and post-response scripts from imported collections isolated safely?"
+      answer: "Yes. Desktop and Android run scripts inside a fresh QuickJS WebAssembly runtime bounded to a 64 MiB heap and 512 KiB stack, while the Chrome Extension uses a Manifest V3 sandbox.html iframe with zero direct DOM or chrome.* API access. All script runs enforce a 2000ms timeout guard, and pm.sendRequest() is restricted to http/https with up to 5 sub-requests per script."
+    - question: "How does AirREST prevent leaking secrets when exporting or syncing?"
+      answer: "Variables separate shared Initial Value from local-session Current Value so session secrets and local OAuth 2.0 tokens are excluded from exports and cloud sync. Importing .private.env.json routes secrets straight into Current Value, Secret Leak Guard warns on hardcoded credentials, and opt-in Redact toggles replace credentials with <REDACTED> in cURL, .http, and exported JSON."
+    - question: "Does AirREST support corporate proxies, mTLS client certificates, and self-signed HTTPS?"
+      answer: "Yes on AirREST Desktop, which includes domain-scoped mTLS PEM certificates, custom HTTP/HTTPS proxy settings with NO_PROXY bypass and OS Keyring password storage, socket-level NTLMv2, and an Ignore SSL errors toggle. In the Chrome Extension, proxy and TLS certificates are handled by Chrome and your OS, with a quick helper to trust self-signed URLs in a browser tab."
+    - question: "What test reports and CI/CD export formats are supported?"
+      answer: "Functional, Chained, and Performance runners can export Standalone Interactive HTML (with print-friendly PDF styles), JSON, CSV Summary and 1s Time-Series, JUnit XML for CI/CD pipelines, Markdown summaries, and sanitized .airrest-report.json bundles that redact URL credentials before sharing."
+    - question: "How does AirREST handle team permissions and concurrent edits in Cloud Mode?"
+      answer: "AirREST Hub enforces system roles (superadmin, access_manager, auditor, admin, user), project RBAC roles (Admin, Maintainer, Contributor, Reader), and per-collection or environment min_role visibility. Concurrent edits are protected by Optimistic Concurrency Control (OCC) with a side-by-side HTTP 409 diff modal."
+    - question: "What is the difference between the Full and Offline Chrome Extension editions?"
+      answer: "The Full Edition supports both offline local workspaces and optional self-hosted Cloud Sync, while the Offline Edition removes all cloud networking features for strict local-only environments and can be built from source with npm run build:offline."
+
+cta_bottom:
+  heading: "Ready to run full-speed API testing on your machine?"
+  subtext: "Download the native Desktop or Android app from GitHub Releases for full transport control, or try the lightweight Chrome Extension."
+  primary: "Chrome Extension"
+  download: "Download App (Releases)"
+  secondary: "View GitHub Repository"
+  back_portfolio: "Built by Yusuf Adiputera · Back to Portfolio"
